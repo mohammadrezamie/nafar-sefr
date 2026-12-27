@@ -1,15 +1,17 @@
 {
   "name": "nafar-sefr",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
-  "description": "Auditable Persian interactive microdrama engine and reproducible video production",
+  "description": "Auditable Persian interactive microdrama with an original code-defined 3D reference world",
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "validate": "node src/engine-cli.mjs validate",
-    "test": "node --test tests/engine.test.mjs && python3 -m unittest discover -s tests -p test_render.py -v",
+    "test": "node --test tests/*.test.mjs web/world/*.test.mjs web/character/*.test.mjs",
     "pack": "python3 scripts/pack.py",
-    "render": "python3 src/render/render.py"
+    "preview": "node scripts/serve.mjs"
   },
   "license": "MIT"
 }

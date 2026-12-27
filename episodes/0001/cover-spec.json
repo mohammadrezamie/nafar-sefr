@@ -1,1 +1,11 @@
-{"schemaVersion":1,"language":"fa","title":"یه زندگی از صفر","subtitle":"فرداش دست شماست","episodeLabel":"قسمت ۱","safeArea":"center 1080x1080","disclosure":"داستان خیالی"}
+{
+  "episode": 1,
+  "source": "web/index.html",
+  "mode": "character-three-quarter",
+  "foreground": "canonical 3D Sefr in the modest Iranian apartment",
+  "titleFa": "نفر صفر",
+  "subtitleFa": "قسمت ۱ | شروع",
+  "width": 1080,
+  "height": 1920,
+  "instructions": "Google creates the final cover from the canonical 3D model reference; keep title in central safe area and use brand colors. No external logos or photograph of a real person."
+}

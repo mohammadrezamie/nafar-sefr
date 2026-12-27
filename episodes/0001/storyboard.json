@@ -1,22 +1,93 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "episode": 1,
-  "durationSeconds": 28,
-  "fps": 30,
-  "width": 1080,
-  "height": 1920,
-  "language": "fa",
+  "status": "reference-ready-draft",
+  "language": "fa-IR",
+  "fictional": true,
+  "canonicalInput": "input.json",
+  "canonicalWorld": "../../state/world.json",
+  "characterIdentity": "../../brand/character/identity.json",
+  "referenceViewer": "../../web/index.html",
+  "videoCreator": "Owner-operated Google AI",
+  "vertical": {
+    "width": 1080,
+    "height": 1920,
+    "suggestedDurationSeconds": 32,
+    "safeText": "center, clear of platform UI"
+  },
+  "audio": {
+    "narrationRequired": true,
+    "language": "fa-IR",
+    "voice": "warm, conversational Iranian Persian, adult male, original, consistent across episodes",
+    "music": "Original or demonstrably licensed score created/selected by Google; no protected song, subdued under Persian speech.",
+    "sound": "natural apartment/door/key sounds by Google",
+    "voiceSlot": "sefr.fa.v1",
+    "voiceRegistry": "../../brand/voice/voices.json",
+    "providerVoiceStatus": "must be auditioned and owner-approved in Google before final publication; no provider ID invented",
+    "narrationSpeaker": "sefr"
+  },
   "shots": [
-    {"start": 0, "end": 4, "asset": "brand/character/zero-avatar.png", "kind": "portrait", "lines": ["سلام... اسمم صفره."], "camera": "push"},
-    {"start": 4, "end": 10, "asset": "brand/world/apartment-wide.jpg", "kind": "room", "lines": ["امروز رسیدم به خونه‌ای", "که تقریباً هیچی توش نیست."], "camera": "drift"},
-    {"start": 10, "end": 16, "asset": "brand/world/key-detail.jpg", "kind": "detail", "lines": ["یه کلید دارم؛", "یه صندوق کوچیک تنهاییمو پر کرده."], "camera": "push"},
-    {"start": 16, "end": 22, "asset": "brand/world/doorway.jpg", "kind": "door", "lines": ["حالا فردا رو از کجا شروع کنم؟", "این بار تصمیم با شماست."], "camera": "drift"},
-    {"start": 22, "end": 28, "asset": "brand/world/doorway.jpg", "kind": "choice", "lines": ["فردای صفر دست شماست."], "camera": "hold"}
+    {
+      "id": "opening",
+      "timeSeconds": [
+        0,
+        5
+      ],
+      "reference": "character front/three-quarter",
+      "pose": "idle",
+      "expression": "curious",
+      "action": "Sefr looks at the viewer in the small apartment; establishes identity",
+      "caption": "اسمم صفره."
+    },
+    {
+      "id": "room",
+      "timeSeconds": [
+        5,
+        12
+      ],
+      "reference": "room wide",
+      "pose": "idle",
+      "expression": "neutral",
+      "action": "Reveal the modest room, rug, closed trunk and key. Do not invent extra assets.",
+      "caption": "این زندگی رو با هم می‌سازیم."
+    },
+    {
+      "id": "world",
+      "timeSeconds": [
+        12,
+        20
+      ],
+      "reference": "doorway and apartment",
+      "pose": "point",
+      "expression": "happy",
+      "action": "Sefr gestures toward the world outside; audience participation is explained without fictional statistics presented as real.",
+      "caption": "هر دنبال‌کننده، یه جایگاه توی دنیای صفر."
+    },
+    {
+      "id": "decision",
+      "timeSeconds": [
+        20,
+        32
+      ],
+      "reference": "room and doorway choice",
+      "pose": "think",
+      "expression": "curious",
+      "action": "Sefr considers the empty room and open door; finish with two clear choices and real Persian narration.",
+      "caption": "الف: اتاقو مرتب کنم؟ | ب: برم بیرون؟"
+    }
   ],
-  "disclosure": "داستان خیالی • با کمک هوش مصنوعی",
-  "audio": "original Foley ambience; no narration and no music",
-  "choiceLabels": {
-    "room": {"letter": "الف", "title": "اتاقو مرتب کنم", "subtitle": "از همین‌جا شروع کنم", "asset": "brand/world/apartment-wide.jpg"},
-    "outside": {"letter": "ب", "title": "بزنم به محله", "subtitle": "دنیای بیرونو ببینم", "asset": "brand/world/doorway.jpg"}
-  }
+  "choice": {
+    "ids": [
+      "room",
+      "outside"
+    ],
+    "labels": {
+      "room": "الف: اتاقو مرتب کنم",
+      "outside": "ب: برم بیرون"
+    },
+    "voting": "one final valid comment per person; native poll only if separately declared; no follow requirement",
+    "cutoff": "18:00 Asia/Tehran on the calendar day after publication (owner confirms actual date before posting)",
+    "default": "room"
+  },
+  "disclosure": "داستان خیالی، ساخته‌شده با کمک هوش مصنوعی."
 }

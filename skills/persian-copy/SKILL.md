@@ -12,6 +12,6 @@ description: Write and visually verify natural Iranian Persian audience-facing c
 - Label fictional/AI-assisted material transparently, e.g. «این داستان خیالیه و با کمک هوش مصنوعی ساخته شده.» Use paid-partnership disclosure for real sponsored content.
 - Avoid English words when a natural Persian term is clear. Use the original name/technical identifier only where necessary and do not invent strained Persian equivalents.
 - Check actual rendered RTL glyph shaping, ligatures, line breaks, digits and contrast. Test the cover at small size; do not rely on source strings alone.
-- Review spoken Persian pronunciation if narration exists. Do not claim a transcript was voiced if the media lacks narration.
+- Review actual Google-generated Persian pronunciation for each designated fictional voice and distinct consistent narrator when the media exists. Do not infer a provider voice ID or pretend a planned future character spoke. Keep original/authorized audio and music intelligible. Do not claim a transcript was voiced if the media lacks narration.
 
 Return exact audience-facing copy and note any remaining temporal or evidence-dependent placeholder that must be resolved before real publication.

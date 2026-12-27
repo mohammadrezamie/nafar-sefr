@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "status": "planned-reference-only",
+  "characters": [
+    {
+      "id": "mina", "revision": "mina-3d-v1", "displayName": "مینا", "fictional": true, "role": "Friendly neighbor", "age": 31, "heightMeters": 1.65,
+      "personality": ["observant", "practical", "kind", "wry"], "signature": "Oval face, warm copper-brown skin, dark chestnut low bun with center part, plum cardigan, warm ivory top, charcoal trousers and brown flat shoes.",
+      "palette": {"skin": "#A96848", "hair": "#402A27", "eyes": "#57372D", "jacket": "#9B596B", "shirt": "#E7D8BF", "trousers": "#343E47", "shoes": "#70534A"},
+      "voiceSlot": "mina.fa.v1", "appearanceGate": "Only introduce when the accepted episode/story explicitly permits it; not present in episode one."
+    },
+    {
+      "id": "farhad", "revision": "farhad-3d-v1", "displayName": "فرهاد", "fictional": true, "role": "Bookshop owner", "age": 53, "heightMeters": 1.76,
+      "personality": ["patient", "thoughtful", "dry humor", "welcoming"], "signature": "Broad square-rounded face, light olive skin, cropped salt-and-pepper hair with swept gray sides, short gray beard, round bronze glasses, sage-green jacket, ochre shirt and umber shoes.",
+      "palette": {"skin": "#C99B76", "hair": "#626264", "eyes": "#514037", "jacket": "#6E8774", "shirt": "#C5A365", "trousers": "#4B454A", "shoes": "#614538"},
+      "voiceSlot": "farhad.fa.v1", "appearanceGate": "Only introduce when the accepted episode/story explicitly permits it; not present in episode one."
+    }
+  ]
+}

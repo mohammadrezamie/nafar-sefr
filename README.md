@@ -1,91 +1,101 @@
-# Nafar Sefr
+# Nafar Sefr | Person Zero
 
-<p align="center"><img src="brand/character/zero-avatar.png" width="180" alt="Sefr, a fictional animated character"></p>
+<p align="center"><img src="brand/references/zero-avatar.png" width="180" alt="Code-defined Sefr character"></p>
 
-**One person. One life. Thousands of choices.**
+**An original Persian interactive microdrama with a code-defined 3D world.**
 
-Nafar Sefr is an independent, Persian-language interactive microdrama. Sefr, an entirely fictional young Iranian adult, starts with a small apartment, a key, and a box. Viewers decide which step he takes next. A winning decision changes the canonical story, not just its caption.
+Nafar Sefr follows Sefr, a fictional young Iranian adult beginning a new life in a modest apartment. Each episode presents a genuine choice, and the next episode shows its consequence. The audience helps shape the story on Instagram; this repository is the production reference, not a public game or Instagram integration.
 
-Instagram is the audience's only interaction surface. This public repository is the production source of truth: the story rules, fictional world, reproducible rendering inputs, privacy-preserving aggregate outcomes, and agent handoff instructions. It is not a game website or an API for audience accounts.
+## Stage zero — the canonical reference, not a Reel
 
-## Version zero
+The visual source of truth is an original, inspectable HTML/JavaScript 3D scene and persistent code-defined characters. Sefr is the initial protagonist; his identity defines appearance, geometry, scale, palette, poses and expressions. The world code defines the small apartment, props and camera views. A compact, expandable neighborhood and supporting characters Mina and Farhad are explicitly **planned references only**, not introduced story events. The same coded identity drives avatar and scene references, and a stable voice-design record assigns distinct permanent fictional voices to each character and a separate narrator. These voice slots are production identities, not validated Google voice IDs.
 
-The first production milestone is a standalone, locally reproducible vertical episode. The intended manual loop is:
+A developer can inspect the scene from a clean checkout. The final Reel is made through the owner's chosen Google AI interface as an HTML/code-based, frame-by-frame animation using the 3D geometry, with synchronized original voice, narrator, sound effects and appropriate original/authorized music. Original image generation may be an auxiliary art workflow only; it cannot replace the coded identity or become the authoritative video route. The repository does not render a local Reel or claim that a Google-generated video/audio output exists.
 
-```text
-Owner publishes the Reel on Instagram
-  -> feedback analyst summarizes actual Insights and valid votes
-  -> coding agent updates and tests canonical state and the next episode
-  -> immutable public revision or portable source bundle
-  -> read-only video agent renders the next Reel + cover + caption
-  -> owner reviews and publishes manually
+## Inspect the 3D reference
+
+From the repository root, serve the public source locally (no account access or paid provider required):
+
+```sh
+npm run preview
 ```
 
-No Instagram credentials, scheduled tasks, paid provider, public deployment, or automatic publishing are needed for v0. Synthetic QA data is never evidence of audience activity. Episode one starts before any previous audience vote.
+Open [the reference lab](web/index.html) through http://127.0.0.1:4173/web/. HTTP is required for JavaScript module loading; opening the HTML directly via `file:` is not the supported route. The lab is for inspecting the character and scene, not casting votes or publishing videos. The included serve command binds only to loopback; it is not a public deployment. Camera views can be requested directly with `?view=room`, `cinematic`, `front`, `three-quarter`, `profile`, `back`, `avatar`, `key` or `door`. The persistent apartment source is `web/world/apartment.mjs`. Planned expansion views use `?view=neighborhood` or `neighborhood-cinematic`; reserved character views are `?view=mina` and `?view=farhad`; the planned geometry lives in `web/world/neighborhood.mjs`. Supporting character models live in `web/character/supporting.mjs`; see [the world and camera reference](web/world/README.md) for all actual view identifiers. Previewing a reserved character/location does not advance canonical story state.
 
-## Local quick start
-
-From the repository root, with Node.js, Python 3, Pillow with RAQM support, and locally installed FFmpeg/ffprobe:
+The data-only engine is independent:
 
 ```sh
 node src/engine-cli.mjs validate
-node --test tests/engine.test.mjs
-python3 -m unittest discover -s tests -p test_render.py -v
-python3 src/render/render.py --episode episodes/0001 --output out/episode-0001
+npm test
 ```
 
-Install the local Python requirement with `python3 -m pip install -r requirements.txt`; verify Pillow RAQM and FFmpeg are available. For a fresh verified Git checkout, create a source-only ZIP with `npm run pack -- --episode 0001 --output ../nafar-sefr-portable.zip`.
+No command here creates or uploads a Reel.
 
-See [the state engine](docs/ENGINE.md) for a safe synthetic transition example, and [the portable render guide](PORTABLE_RENDER.md) for independent read-only rendering. These commands do not connect to Instagram or publish anything. Python dependencies are local prerequisites; the version tested locally was Pillow 13.0.0, Node 24, Python 3.12 and FFmpeg 7.1.6. The initial renderer produces a cinematic prototype from original still artwork with motion staging, live RTL typography and original procedural room sound effects. The 28-second local prototype has actual camera/particle/interface motion over still illustrations, Persian text, and original room foley, but no spoken narration or full-body character animation. No live audience feedback has been collected. Before manual launch, the owner must establish the exact public voting cutoff and approve the rendered media/caption.
+## Code-derived visual references
 
-## Visual prototype
+| Current episode-one apartment | Reserved neighborhood reference (not yet canon) |
+| --- | --- |
+| ![Apartment geometry](brand/references/apartment-wide.png) | ![Planned neighborhood geometry](brand/references/planned-neighborhood-wide.png) |
 
-| Apartment | Key detail | Doorway |
-| :---: | :---: | :---: |
-| <img src="brand/world/apartment-wide.jpg" width="175" alt="Fictional apartment"> | <img src="brand/world/key-detail.jpg" width="175" alt="The key"> | <img src="brand/world/doorway.jpg" width="175" alt="Fictional character and doorway"> |
+[Character turnaround](brand/references/zero-turnaround.jpg) · [Planned cast](brand/references/planned-cast.png) · [Reference lab](brand/references/reference-lab.png) · [Mobile reference](brand/references/reference-mobile.png). All stills derive from authored geometry; no Reel, narration, or soundtrack has been created.
 
-All artwork is original stylized reference art; these are scene references rather than released frames. See the [asset manifest](brand/ASSET_MANIFEST.md) and [actual rendered frames and test evidence](docs/V0_EVIDENCE.md).
+## Production loop
 
-## Audience mechanics
+```text
+Owner publishes Google-generated Reel manually on Instagram
+  -> Dot summarizes authorized real aggregate Insights/votes
+  -> coding agent validates the previous state and updates the next episode
+  -> exact public commit or verified portable source ZIP
+  -> owner provides stable brief + current episode inputs to Google AI
+  -> Google creates the HTML/code-based frame animation, Persian dialogue/narration, sound/music and episode media
+  -> owner reviews actual rendered media and voice continuity; publishing requires explicit owner permission
+```
 
-- **Follows:** the verified aggregate follower count determines the active fictional population. Seeded fictional citizen slots are not linked to identified people.
-- **Likes:** a bounded story-energy level, with a viable baseline for a new page.
-- **Votes:** one valid vote per person under the published episode rule. The winner changes the next scene. Tie and no-vote defaults are public before voting opens.
-- **Other Insights:** use only available, verified aggregate values; unavailable data is not zero.
-
-No real-money rewards, mandatory follow, bought engagement, repeated-comment tricks, or invented statistics.
+The first episode is an initial episode: there is no previous vote. Missing data is not zero. No synthetic fixture can be treated as evidence of engagement.
 
 ## Start here
 
-| Document | Purpose |
+| Reference | Purpose |
 | --- | --- |
-| [Masterplan](docs/MASTERPLAN.md) | Product, design, architecture and acceptance criteria |
-| [Interaction rules](docs/RULES.md) | Vote resolution, metrics and world progression |
-| [Editorial guide](docs/EDITORIAL.md) | Character, Persian copy and episode grammar |
-| [State engine](docs/ENGINE.md) | State schema, validation and reviewable transitions |
-| [Privacy and security](docs/PRIVACY.md) | Public data boundaries, safe handling and disclosure |
-| [Provider evaluation](docs/PROVIDERS.md) | Local renderer and optional future integrations |
-| [Launch checklist](docs/LAUNCH_CHECKLIST.md) | Manual quality and release gates |
-| [Agent instructions](AGENTS.md) | Contributor and agent operating boundaries |
-| [Update prompt](UPDATE_PROMPT_TEMPLATE.md) | Daily feedback analyst-to-coding-agent template |
-| [Renderer prompt](RENDER_PROMPT.md) | Exact read-only video agent handoff |
-| [Portable render](PORTABLE_RENDER.md) | Use an immutable source revision or portable bundle |
+| [Character identity](brand/character/IDENTITY.md) | Fixed character design and identity |
+| [Character identity record](brand/character/identity.json) | Machine-readable character canon |
+| [Character model](web/character/zero.mjs) | Original, reproducible Sefr geometry |
+| [Supporting models](web/character/supporting.mjs) | Planned Mina/Farhad reference geometry; not episode-one cast |
+| [Voice bible](brand/voice/VOICE_BIBLE.md) | Permanent speaker and narrator direction; actual audio not yet verified |
+| [Voice slots](brand/voice/voices.json) | Machine-readable stable speech design and provider mapping status |
+| [Expandable neighborhood](web/world/neighborhood.mjs) | Reserved block geometry, not an accepted story transition |
+| [Reference index](brand/reference-index.json) | Fixed vs. per-episode data and exact file discovery |
+| [Frame-by-frame method](skills/frame-by-frame-html/SKILL.md) | Deterministic HTML/code animation guidance for Google |
+| [Voice continuity](skills/voice-continuity/SKILL.md) | Speaker identity and audio continuity verification |
+| [Skill catalog](docs/SKILL_CATALOG.md) | Curated project-local skills and technical references |
+| [Growth playbook](docs/GROWTH_PLAYBOOK.md) | Honest, measured Instagram audience development |
+| [Masterplan](docs/MASTERPLAN.md) | Scope, architecture and stage-zero acceptance |
+| [Interaction rules](docs/RULES.md) | Deterministic audience mechanics |
+| [Editorial guide](docs/EDITORIAL.md) | Story, voice, typography and visual continuity |
+| [State engine](docs/ENGINE.md) | Schema, fixtures and validated transitions |
+| [Privacy](docs/PRIVACY.md) | Public-data boundaries and least access |
+| [Provider evaluation](docs/PROVIDERS.md) | Google video-generation role and limitations |
+| [Launch checklist](docs/LAUNCH_CHECKLIST.md) | Reference and publication acceptance gates |
+| [Reference handoff](PORTABLE_RENDER.md) | Immutable revision, ZIP and Google inputs |
+| [Episode 0001 Google brief](episodes/0001/GOOGLE_PROMPT.md) | Specific first-episode input, speaker, choice and output contract |
+| [Stable Google brief](RENDER_PROMPT.md) | Reusable prompt; only the episode data changes |
+| [Daily coding-agent prompt](UPDATE_PROMPT_TEMPLATE.md) | Aggregate feedback to next canonical state |
+| [Evidence](docs/V0_EVIDENCE.md) | Verification status and historical prototype boundary |
 
-## Language and identity
+## Canonical repository layout
 
-Technical documentation and source names are English. Every audience-visible title, subtitle, call to action, caption, and interface label must be natural Persian, with correct RTL layout and Persian digits as appropriate. The fictional character and visual identity must remain consistent.
+- `web/`: code-defined characters, apartment, planned neighborhood, and 3D visual reference lab; not an audience app.
+- `brand/`: reference index, character and voice identity records, approved visual design references, licenses and Persian fonts.
+- `state/`: initial world state and schema.
+- `episodes/`: changing episode inputs, scene instructions, Persian narration, cover specification and caption.
+- `src/`: deterministic state engine and aggregate ingestion helper.
+- `tests/`: synthetic engine and project checks, never real interactions.
+- `docs/` and `skills/`: technical documentation and production handoff rules.
 
-## Repository layout
+## Language, safety and ownership
 
-- `src/`: deterministic state engine, aggregate ingestion helper and local renderer.
-- `state/`: versioned schema and canonical initial state.
-- `episodes/`: stage-ready, episode-specific fiction and rendering inputs.
-- `brand/`: original visual references, provenance and bundled fonts with license notices.
-- `tests/`: local engine and renderer tests, with synthetic-only fixtures.
-- `docs/` and `skills/`: operating guide, role boundaries and portable task instructions.
+Technical documentation, identifiers and commit descriptions are English. Every audience-visible line, label, narration and caption is natural Iranian Persian. Code-based character identity must be maintained; no unauthorized real-person likeness, protected music, bought engagement, fabricated audience metrics, hidden credential, raw comment or personal identifier belongs in this project.
 
-## Contributing
+The historical raster/Foley technical preview at commit `2cb66caa8ddc6f7c97acf9f02c496b642af0ac26` is superseded. Do not feed its rendered frames, MP4, old avatar, still illustrations or old renderer to any video model as visual reference.
 
-Contributions to the engine, accessibility, rendering and documentation are welcome. Read [AGENTS.md](AGENTS.md) before proposing changes. Do not send audience PII, tokens, private messages, or unlicensed material to this repository. A code contribution does not confer authority to change the official storyline, access social accounts, or publish.
-
-The code is available under the [MIT License](LICENSE). Visual identity, story media, and trademarks are not granted an open-source brand license; see [asset rights](docs/ASSET_RIGHTS.md). Third-party fonts and other assets retain their own licenses.
+No Google media or Instagram publication may be performed by an agent without separate explicit owner permission. Read [AGENTS.md](AGENTS.md) before contributing. Project source uses the [MIT License](LICENSE); brand, identity and media are subject to the [asset rights boundary](docs/ASSET_RIGHTS.md). Third-party libraries and fonts retain their respective licenses.

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "revision": "fa-cast-v1",
+  "locale": "fa-IR",
+  "status": "casting-pending-owner-provider-validation",
+  "policy": {
+    "speakerIdentityIsImmutable": true,
+    "narratorVoiceStableAcrossEpisodes": true,
+    "distinctVoicePerCharacter": true,
+    "noRealPersonImitation": true,
+    "noUnverifiedVoiceIdOrAudio": true,
+    "providerVoiceIdsPending": true,
+    "providerVoiceIdsNeverInvented": true
+  },
+  "voices": [
+    {
+      "slot": "narrator.fa.v1", "speakerId": "narrator", "displayName": "راوی", "status": "unassigned",
+      "locale": "fa-IR", "casting": {"perceivedAge": "adult", "register": "mid-low, calm and clear", "timbre": "rounded and warm without radio-announcer affect", "pace": "measured, 125–145 words per minute target", "delivery": "intimate third-person narration, discreet pauses, neutral everyday Iranian Persian"},
+      "pronunciation": "Use صفر with the Persian vowel pattern /sefr/; read numbers naturally in Persian.",
+      "sampleFa": "امروز، صفر کلیدِ خانهٔ تازه‌اش را پیدا کرد. هنوز نمی‌داند فردا چه اتفاقی می‌افتد.",
+      "provider": null, "providerVoiceId": null, "referenceAudio": null, "referenceAudioSha256": null
+    },
+    {
+      "slot": "sefr.fa.v1", "speakerId": "sefr", "displayName": "صفر", "status": "unassigned",
+      "locale": "fa-IR", "casting": {"perceivedAge": "young adult", "register": "mid, lightly bright", "timbre": "open, friendly with a slightly breathy smile", "pace": "lively, 145–160 words per minute target", "delivery": "casual first-person Iranian Persian, spontaneous but intelligible; little humorous hesitations"},
+      "pronunciation": "Natural colloquial reductions: می‌خوام، نمی‌دونم; do not exaggerate dialect or invent phonetics.",
+      "sampleFa": "خب، این هم کلید! راستش هنوز نمی‌دونم از کجا شروع کنم. به نظرتون اول اتاق رو مرتب کنم؟",
+      "provider": null, "providerVoiceId": null, "referenceAudio": null, "referenceAudioSha256": null
+    },
+    {
+      "slot": "mina.fa.v1", "speakerId": "mina", "displayName": "مینا", "status": "unassigned-planned-character",
+      "locale": "fa-IR", "casting": {"perceivedAge": "adult", "register": "mid-high, warm and clear", "timbre": "slightly bright, grounded and assured", "pace": "steady, 130–145 words per minute target", "delivery": "practical, softly humorous conversational delivery; gentle rising intonation when asking questions"},
+      "pronunciation": "Natural everyday Iranian Persian with clear consonants; no caricature.",
+      "sampleFa": "سلام، من مینام، همسایهٔ روبه‌رویی. اگر چیزی لازم داشتی بگو؛ اینجا همه‌چیز رو کم‌کم پیدا می‌کنی.",
+      "provider": null, "providerVoiceId": null, "referenceAudio": null, "referenceAudioSha256": null
+    },
+    {
+      "slot": "farhad.fa.v1", "speakerId": "farhad", "displayName": "فرهاد", "status": "unassigned-planned-character",
+      "locale": "fa-IR", "casting": {"perceivedAge": "middle-aged adult", "register": "low and resonant", "timbre": "slightly grainy, friendly, never booming", "pace": "relaxed, 105–120 words per minute target", "delivery": "thoughtful natural Iranian Persian; measured pauses and quiet humor"},
+      "pronunciation": "Natural everyday Iranian Persian with calm phrasing; no artificial elder voice or celebrity imitation.",
+      "sampleFa": "خوش اومدی! دنبال کتاب خاصی می‌گردی یا بذار چندتا پیشنهاد بهت بدم؟ عجله‌ای نیست.",
+      "provider": null, "providerVoiceId": null, "referenceAudio": null, "referenceAudioSha256": null
+    }
+  ]
+}

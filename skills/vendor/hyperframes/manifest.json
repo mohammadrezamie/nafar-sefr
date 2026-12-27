@@ -1,0 +1,122 @@
+{
+  "upstream": "https://github.com/heygen-com/hyperframes",
+  "commit": "d2706484d56ff99a343ebff900a63446e7a3b743",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "upstream_path": "skills/hyperframes/references/captions.md",
+      "local_path": "hyperframes/references/captions.md",
+      "sha256": "69150030e4e2bc175befe098a9789347a75b7ebd2fad15a5aad52866d62384ca"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/film.md",
+      "local_path": "hyperframes/references/film.md",
+      "sha256": "f0a0244cc7fd67ebcf33eb72a7fdcca2889a0e6ad899bdd5134e5a0737fb5488"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/format.md",
+      "local_path": "hyperframes/references/format.md",
+      "sha256": "c3cafcad49521066f5846af49528d98fdcdca2c01be39479f72a8ebdc94f75da"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/look.md",
+      "local_path": "hyperframes/references/look.md",
+      "sha256": "5128a54cdb75bca2f627170e4a3a9667f4f11cf1579301fc16c53862c29c3ad3"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/motion.md",
+      "local_path": "hyperframes/references/motion.md",
+      "sha256": "1f2d61a2796c5689ed73fbe64b44371261d7836a95e5d06a48b47c99bc177423"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/overlays.md",
+      "local_path": "hyperframes/references/overlays.md",
+      "sha256": "1688fb7d000748aaff7214a2cde2fa8ea437f7881d49972c5edb3193defd1ed9"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/review.md",
+      "local_path": "hyperframes/references/review.md",
+      "sha256": "e28f667594a33475a0fbf0ee5f04d162e7078de38dcd8e16854622c0fb7e46d1"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/runtimes.md",
+      "local_path": "hyperframes/references/runtimes.md",
+      "sha256": "095a7295bc85eae70135d3a492a71fbc7d3a3de971aa3c7d9c4f0acaa3eea169"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/sound.md",
+      "local_path": "hyperframes/references/sound.md",
+      "sha256": "a11f8142784c160ca8f41539f823da95979aa1a59a5c3641dc9e8b6c82b6704a"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/story.md",
+      "local_path": "hyperframes/references/story.md",
+      "sha256": "3c2b96bb7f262652f4bf5efdef1ae806b47fd259c6704cb131938c5254965f22"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/storyboard.md",
+      "local_path": "hyperframes/references/storyboard.md",
+      "sha256": "5f26984a065417203c82636c1f179c2b7f154976ab636e26f0653552294262f0"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/storyboard-format.md",
+      "local_path": "hyperframes/references/storyboard-format.md",
+      "sha256": "f79e3be44cf2e506cdd2d1c46926319a0067f11889fe8aaf3a55759a9c61fb86"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/types/3d.md",
+      "local_path": "hyperframes/references/types/3d.md",
+      "sha256": "1194492ec496e2146ae1e772fd5de6e23d850d25523f80ea61540331d748291e"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/types/character.md",
+      "local_path": "hyperframes/references/types/character.md",
+      "sha256": "e8b4f6fd622acff593e2d7e478aa4e18ace1f9f785d16e42db5faf57ed525498"
+    },
+    {
+      "upstream_path": "skills/hyperframes/references/types/vertical.md",
+      "local_path": "hyperframes/references/types/vertical.md",
+      "sha256": "d722f9c42153fb299fcec756e3b0e9f76837370cdaed52d1af81d66707c2127a"
+    },
+    {
+      "upstream_path": "skills/hyperframes-cli/references/preview-render.md",
+      "local_path": "hyperframes-cli/references/preview-render.md",
+      "sha256": "c25b0eae6f3f48db018ed7b8f7013cc2b97c4372c7da2231779116103bed06df"
+    },
+    {
+      "upstream_path": "skills/hyperframes-cli/references/lint-validate-inspect.md",
+      "local_path": "hyperframes-cli/references/lint-validate-inspect.md",
+      "sha256": "9ac316253c55fda7f237ec9544019246d3aeb118391362882e1bbc783e841e77"
+    },
+    {
+      "upstream_path": "skills/hyperframes-cli/references/compare-and-batch.md",
+      "local_path": "hyperframes-cli/references/compare-and-batch.md",
+      "sha256": "d17fa5a16707d981fa6473b99a28aa45abf41bca0fd96c5157c632abd0bfc222"
+    },
+    {
+      "upstream_path": "skills/media-use/references/mixing.md",
+      "local_path": "media-use/references/mixing.md",
+      "sha256": "fc2a104b99fbb41e5c071e7a52e9265eacd265a7118feb120cee9077005e3dd4"
+    },
+    {
+      "upstream_path": "skills/hyperframes/SKILL.md",
+      "local_path": "hyperframes/UPSTREAM_SKILL_REFERENCE.md",
+      "sha256": "2c7f4ce0ca70e22d768f4108dacdbd50697b1f1779111dba4ac50934981b405a"
+    },
+    {
+      "upstream_path": "skills/hyperframes-cli/SKILL.md",
+      "local_path": "hyperframes-cli/UPSTREAM_SKILL_REFERENCE.md",
+      "sha256": "881e678d8678609365544211b71a34f9d8d79d530d1a21583b4200dd41f513b7"
+    },
+    {
+      "upstream_path": "skills/media-use/SKILL.md",
+      "local_path": "media-use/UPSTREAM_SKILL_REFERENCE.md",
+      "sha256": "da37a56a785cf3bcbea95406a78a2d0e6c0232463fa8febd45558c56db2568e2"
+    },
+    {
+      "upstream_path": "LICENSE",
+      "local_path": "LICENSE.txt",
+      "sha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+    }
+  ]
+}

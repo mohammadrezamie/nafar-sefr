@@ -37,32 +37,42 @@ or reinterpret results. Apply only the predeclared rule and maintain
 an immutable audit trail and deterministic state/hash progression.
 Do not treat synthetic data as live evidence.
 
-Prepare the next episode inputs, visible consequences, storyboard,
-Persian RTL subtitles, original/licensed scene assets, narrative/voice
-script, cover specification and exact Persian caption. Maintain fixed
-brand and character continuity; expose only a genuine next choice.
-Incorporate audience editorial ideas only within the validated story.
+Prepare the next canonical episode inputs and visible consequence,
+storyboard/camera/pose/prop mapping, original Persian speaker dialogue,
+narration and subtitles, cover specification and exact Persian caption.
+Use the fixed voice bible and slot IDs in brand/voice; never invent
+provider voice IDs or change one character's voice into another's.
+Introduce supporting models or reserved neighborhood only if the
+validated story explicitly authorizes them.
+The original coded character and scene are the stable visual authority.
+Do not replace them with generated raster images or previous prototype
+artwork. Update persistent props or geometry only when canon changes.
 
-Run the engine and renderer tests and demonstrate actual rendered
-keyframes/media as appropriate. Verify that alternative fixture paths
-are visibly distinct and marked synthetic. Do not modify previous
-canonical outcomes or allow the renderer to change the vote.
+Run the engine and current 3D-reference checks. Verify alternative
+synthetic paths and clearly label fixture evidence. Inspect the actual
+HTML/3D character and world; code-derived reference views are for
+continuity review, not completed media. Do not produce a final video.
 
-Record exact file and input hashes. Prepare a portable, reproducible
-source bundle that includes all necessary approved assets, prompts,
-font notices and renderer instructions; exclude secrets, raw audience
-data, generated MP4s, caches and bulky temporary files. Provide the
-exact immutable source commit URL, episode path, portable source
-archive and verification limitations.
+Record exact file and input hashes. Prepare a portable verified source
+bundle or immutable public commit URL with the stable Google brief,
+fixed identity/world sources, font/license files, and changing episode
+inputs, including permanent distinct voice slots and narrator guide.
+Exclude secrets, raw audience data, generated MP4s, caches and
+the superseded raster/Foley prototype. The owner gives that package to
+Google AI to generate HTML/code-based frame-by-frame animation,
+synchronized Persian voices, narrator, sound effects, original/authorized
+music and final media.
+Report verification limitations honestly.
 
 Technical docs/code/commit descriptions are English; every
 audience-facing string is natural Persian. Do not access social
 accounts, call paid services, scrape, auto-publish, deploy, schedule a
-task or change any other repository. Owner handles real publication.
+task or change any other repository. No publishing without separate explicit owner permission;
+owner handles manual publication.
 ```
 
 ## Acceptance
 
-The daily updater must not relabel an unverified outcome as no votes. Missing a required decision is a blocker. A successful engine run without visible consequences or a render-ready handoff is not a completed production episode.
+The daily updater must not relabel an unverified outcome as no votes. Missing a required decision is a blocker. A successful engine run without a visible consequence or Google-ready handoff is not a completed update. Google-produced media and actual publication are separate owner-controlled gates.
 
 Retain only aggregate, public-safe evidence and exact episode provenance. Do not post private analyst working notes to issues or PRs.

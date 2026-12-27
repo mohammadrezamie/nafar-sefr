@@ -1,16 +1,16 @@
 ---
 name: vertical-video
-description: Render and quality-check a reproducible 9:16 Nafar Sefr Reel from approved immutable episode inputs and licensed local assets.
+description: Prepare a stable code-defined 3D reference and exact episode brief for the owner's Google-generated Persian Reel; verify actual media only after Google returns it.
 ---
 
-# Produce the vertical Reel
+# Prepare the Google video handoff
 
-1. Follow `RENDER_PROMPT.md` and `PORTABLE_RENDER.md`. Validate the episode, revision and input provenance before rendering. Do not change votes, canon or source.
-2. Use 1080 × 1920 vertical framing and 30 fps; H.264 MP4, AAC 48 kHz when present, 20–35 seconds for v0. Output separate cover JPEG, exact UTF-8 caption, result manifest and preview keyframes when supported.
-3. Stage genuine visible motion and purposeful cinematic camera/action; use consistent fictional character and room geometry. Avoid color-only or subtitle-only substitutes for the consequence of a vote.
-4. Use readable Persian RTL text in safe areas away from interface overlays; center cover title/character and test portrait/grid crop. Inspect actual frame rasterization (joining, diacritics, digits, direction, size, contrast, truncation).
-5. Only original/approved/licensed assets; no protected music or unauthorized real-person voices. If the prototype has ambient/sound effects but no narration, report that accurately. Script text is not spoken audio.
-6. Run included local renderer and metadata checks. Visually inspect representative start, story action, transitions and vote/closing frames, as well as actual playback and audio. No unsupported statement of success.
-7. Deliver the media files and observed result metadata to the owner for manual publication. Never send them directly to Instagram or a paid/third-party renderer without separate authorization.
+1. Verify the exact immutable source revision, current episode and state/input hashes. Read `RENDER_PROMPT.md`, `PORTABLE_RENDER.md`, `brand/reference-index.json`, identity specification and voice bible.
+2. Inspect `web/` and the actual coded character/model/world references. Preserve camera orientation, scene geography, silhouette, scale and persistent props. Do not treat old raster stills or avatar as reference. Supporting Mina/Farhad and expandable neighborhood are reserved until authorized by canon.
+3. Provide the stable character/world/typography/brief and only the changing episode data: storyboard, camera/action mapping, speaker-identified Persian dialogue/narration using the stable distinct voice slots and narrator direction, choice labels, caption and cover spec.
+4. Request real Google-generated HTML/code-based frame-by-frame character/object animation, distinctly voiced Persian speakers and consistent narrator, synchronized sound effects and original/authorized music, subtitles, and a 9:16 result around 20–35 seconds where the actual provider supports it. The owner-operated Google AI generates the actual HTML/code-frame footage and audio/media; image generation is supporting art only. Do not independently produce a final MP4 or silently substitute another provider. A defined voice slot is not an actual provider voice ID.
+5. If Google cannot import the exact public revision, use verified ZIP/reference files through the owner's supported interface. Do not claim access or rendering success without actual output.
+6. When the owner obtains the video, verify actual code-frame approach where inspectable, playback, continuity, distinctly audible persistent cast voices and stable narrator, pronunciation, synchronized effects/music rights, RTL shaping, crop, text contrast, real outcome, choice/default/cutoff, AI disclosure, duration and actual downloadable format. Never use protected music or unauthorized real-person voices.
+7. Return limitations honestly; no upload, auto-posting or paid charge. The owner controls final review; no publication without explicit owner permission.
 
-Any fixture must be unmistakably labeled and withheld from live publication. A storyboard/almost-complete render is a fallback, not an accepted MP4.
+A local HTML/3D scene, image, storyboard or fixture is not a finished Reel. Stage zero approves the stable reference, not a finished Google episode.

@@ -1,0 +1,5 @@
+# Optional CPU still-export fallback only; WebGL reference lab itself needs no Python packages.
+numpy==2.3.5
+Pillow==13.0.0
+
+playwright==1.62.0

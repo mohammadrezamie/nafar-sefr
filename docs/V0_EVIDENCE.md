@@ -1,13 +1,23 @@
-# Version zero local verification
+# Stage-zero reference verification
 
-On 2026-12-27 the dependency-free Node engine passed 15/15 tests and the local Python renderer passed 8/8 tests, including no-prior-vote, tie, alternate outcomes, private deduplication, idempotency, privacy validation, deterministic frames, moving choice cards and path escapes.
+The previous raster/Foley prototype at commit 2cb66caa8ddc6f7c97acf9f02c496b642af0ac26 is superseded and is **not** a video, visual or identity reference for current production.
 
-The initial episode was rendered locally, not posted. FFprobe reported 1080 × 1920, H.264, 30 fps, 840 frames, 28.000 seconds, and AAC at 48 kHz. A full decode completed without errors. The local MP4 is a separately delivered artifact, not committed. Its SHA-256 is `21f0408074d22245ef2562602a2b96beb42c36347ec72acb1d2ca5c1b8fd6dd4`.
+## Actual code-defined reference checks — 2026-12-27
 
-![Actual rendered episode-one frames](../brand/previews/episode-0001-contact-sheet.jpg)
+- Initial state validated: episode 1, no prior vote, no observed Instagram metrics.
+- 33 Node tests passed: aggregate state, choices, privacy, deterministic replay, identity geometry, all poses/expressions, supporting cast/voice slots, world, reference index/hashes and loopback server checks.
+- Independent Chromium 143 software WebGL/browser QA passed all 13 authored camera/character references; 13 distinct render hashes, mobile no horizontal layout overflow, one 1080 × 1080 code-derived avatar export and a 1080 × 1920 portrait export.
+- Four future-only references visibly marked as not introduced to the story (neighborhood, neighborhood-cinematic, mina, farhad); selecting one never changes state.
+- Deliberately stale episode was rejected, with no canvas and disabled export. Zero offsite network requests and zero page errors in the browser test.
+- Original, inspectable character geometry and room/city; no photographic background, no real person, no generated image dependency. Code-derived still hashes and dimensions are indexed in brand/reference-index.json.
+- The source scene, engine and reference export do not produce any final video or sound. Google must generate actual frame-by-frame animation and Persian voices/music when the owner runs the first episode. Four fictional voice slots are defined but provider voice IDs/audio are unassigned.
 
-The following three state-driven previews use explicit synthetic data and are **not** release-ready episode two, real votes, or live audience evidence.
+Machine-readable local browser QA: [reference-qa.json](reference-qa.json).
 
-![Synthetic branching proof](../brand/previews/fixture-branch-contact-sheet.jpg)
+| Current apartment | Planned neighborhood (reserve-only) |
+| --- | --- |
+| ![Apartment](../brand/references/apartment-wide.png) | ![Neighborhood](../brand/references/planned-neighborhood-wide.png) |
 
-It is a cinematic motion prototype over original still illustrations, with Persian typography and original procedural room foley, not full-body character animation or spoken narration. The initial post requires owner review, a public voting cutoff, and appropriate AI disclosure. No social platform publishing or paid provider was used.
+![Zero's four-angle reference](../brand/references/zero-turnaround.jpg)
+
+No Instagram post, Story or Reel has been published. No Google render/audio generation is claimed, and a final media review plus explicit owner authorization are required before publication.

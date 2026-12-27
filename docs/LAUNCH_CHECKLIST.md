@@ -1,40 +1,40 @@
-# Launch and episode release checklist
+# Stage-zero and episode launch checklist
 
-A check is completed only when evidence exists. Use this list for local v0 and every later episode; record pending items honestly.
+A check is completed only when evidence exists. No current feature is accepted merely because a checklist describes it.
 
-## Repository readiness
+## Stage zero — repository and visual reference
 
-- [ ] Independent public repository, no unrelated source or account connections.
-- [ ] English developer docs and English identifiers; Persian audience-visible copy.
-- [ ] Source and asset provenance reviewed; font and third-party license notices included.
-- [ ] State schema, fixtures, vote rules, numbers, hashes and reproducibility tests pass.
-- [ ] Fresh-checkout rendering instructions and portable bundle tested on a separate environment.
-- [ ] No credential, raw comment, private screenshot, audience identifier or bulky render in Git.
-- [ ] CI, if configured, uses least privilege and does not publish to Instagram or incur unapproved charges.
+- [ ] Independent public repository; no unrelated account, source, service or site.
+- [ ] Technical docs and code English; all user-visible reference UI and episode copy natural Persian.
+- [ ] Original Sefr identity spec and machine-readable record match actual coded 3D model; planned Mina/Farhad are distinct and independently inspectable, not active episode-one cast.
+- [ ] Front, three-quarter, side, back and avatar views preserve the same face, silhouette, palette, outfit and relative body scale. Inspect at mobile and desktop sizes.
+- [ ] Actual WebGL/HTML scene opens from a clean source checkout; geometry includes consistent apartment, relative key/box placement and defined camera views. The small expandable neighborhood and its reserved camera views are inspectable without activating canon. No stale raster-image dependencies or unlicensed assets.
+- [ ] Props, lights, camera presets, pose/expression controls and Persian labels work. Source references and license notices resolve.
+- [ ] Current initial state and synthetic engine tests pass, with no fabricated live metrics. Test at least three synthetic outcomes in the engine; never publish fixtures.
+- [ ] Immutable revision or clean portable ZIP includes the reference index, fixed identity/world source, permanent distinct voice slots plus stable narrator, explicit provider mapping status, fonts/licenses, current episode source and stable Google HTML/code-frame video prompt. Test exact files, hashes and offline/reference-lab startup.
+- [ ] No credential, raw audience comments, private screenshot, personal identifier, bulky video or generated historical raster prototype in active sources.
+- [ ] CI, if configured, uses least privilege; no paid or publication workflow.
+- [ ] Document current code-derived visual evidence and known limitations accurately. Stage zero does **not** require a local rendered Reel, actual Google voice ID, speech sample or generated episode.
 
 ## Account readiness — owner-controlled
 
-- [ ] Correct new account and canonical username verified.
-- [ ] Public Creator profile and relevant settings verified when available.
-- [ ] Fictional identity, Persian bio, approved avatar and account recovery reviewed.
-- [ ] Any Accounts Center link uses only the intended independent account; no unintended profile synchronization/crossposting.
-- [ ] Content recommendation, AI labels and platform status reviewed.
-- [ ] No API access, automatic publishing or scheduled engagement enabled for v0.
+- [ ] Confirm intended independent new Instagram account, actual access, public Creator category if appropriate, approved identity/avatar and Persian bio.
+- [ ] If Accounts Center is used, only link the intended accounts; verify synchronization and crossposting are not unintentionally enabled.
+- [ ] Review recommendation eligibility, AI disclosure, recovery and account status.
+- [ ] No automatic posting, scraping, scheduled engagement or unapproved API access.
 
-## For each episode
+## First episode and every later episode
 
-- [ ] Previous canonical episode and immutable state verified (episode one is an initial state).
-- [ ] Actual aggregate evidence and cutoff recorded; missing/delayed data marked as such.
-- [ ] Correct winning option, published tie/no-vote default or no-prior-vote state; no fabricated consent.
-- [ ] Every visual event follows canon and changes the visible story.
-- [ ] Fixed character/world/style, licensed assets, correct typography and Persian copy.
-- [ ] Render the actual 1080 × 1920, 30 fps, H.264 MP4 (AAC 48 kHz when audio present); verify duration and playback.
-- [ ] Inspect keyframes and motion, RTL glyphs, timing, subtitles and audio. Confirm whether narration is genuinely present and correct.
-- [ ] Verify cover crop, caption and declared next options/deadline. Preview mobile interaction safe zones.
-- [ ] Fixture/demo clearly labeled and blocked from live publication.
-- [ ] Exact source revision, input hashes, media metadata and output references recorded.
-- [ ] Owner receives all files and reviews them. Owner publishes manually; never retry a publication blindly.
+- [ ] Previous canonical episode/state verified; episode one has no preceding vote.
+- [ ] For later episodes, real aggregate evidence, cutoff and declared method validated. Null is not zero.
+- [ ] Winning option follows published tie/no-vote rule; no fabricated result; visible scene consequence.
+- [ ] Fixed character/world/camera map and distinct voice/narrator guidance persist except for documented canonical changes. Supporting characters/neighborhood appear only if the accepted episode authorizes them.
+- [ ] Supply exact revision, current episode storyboard, approved Persian narration/caption, cover spec and stable Google prompt.
+- [ ] Owner-operated Google AI actually generates HTML/code-based frame-by-frame footage, matching distinct original Persian character voices and narrator, synchronized sound effects and original/authorized music. Inspect actual media delivery and available generation approach rather than trusting a prompt. Auxiliary original images may only support the coded workflow.
+- [ ] Play the output: real motion, matching character/props/camera geography, intelligible Persian speech, identifiable consistent distinct character voices and stable narrator, synchronized authorized music/effects, RTL captions, disclosure, duration/format, cover and mobile-safe crop. No protected music or human voice impersonation.
+- [ ] Resolve actual cutoff/default/choices before voting opens. Do not publish a placeholder.
+- [ ] Owner receives and reviews actual Google-produced media and explicitly authorizes the publication. Default owner publishes manually. No posting, test publication, scheduled upload or other external publishing without explicit permission.
 
 ## Pilot decision
 
-After days 7 and 14, independently review actual engagement/reach and production effort. Continue only if the story and workflow are sustainable; no guaranteed audience-size or revenue target. Do not alter past vote rules to chase growth.
+Review actual aggregate reach, watch time, votes and production effort after days 7 and 14. Change hooks and pacing, never retroactive rules or audience data. Continued daily cadence is conditional on quality, not a guaranteed growth or income forecast.

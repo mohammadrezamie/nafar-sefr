@@ -1,46 +1,97 @@
-# Render-only agent prompt
+# Stable production brief for Google AI
 
-Use this prompt when giving an independent video agent an immutable public repository revision or a portable archive. Replace the bracketed fields with verified values. Do not provide Instagram access, credentials, audience identities or unrelated repositories.
+Use this same brief for every episode. The owner gives it to their chosen Google video-generation workflow with the current exact public revision or verified portable ZIP. Replace only the bracketed per-episode fields. The repository supplies stable code/identity/voice design and the authorized story state; Google supplies the actual HTML/code-based frame animation, dialogue/narration, audio and final media. There is no claim of current provider access, assigned provider voice IDs or generated output.
 
 ```text
-Render exactly Nafar Sefr episode [EPISODE_ID] from the attached public
-repository at immutable commit [COMMIT_SHA], or the portable source ZIP
-of that same revision. Work read-only with respect to the repository.
-Place generated output in a separate local directory.
+PROJECT: Nafar Sefr, an original fictional Iranian Persian microdrama.
+EPISODE: [EPISODE_ID]
+EXACT SOURCE REVISION: [COMMIT_SHA]
+VALIDATED STATE HASH: [STATE_HASH]
+EPISODE INPUT HASH: [INPUT_HASH]
+EPISODE REFERENCE DIRECTORY: [EPISODE_PATH]
 
-Before rendering, read AGENTS.md, PORTABLE_RENDER.md, docs/RULES.md,
-docs/EDITORIAL.md, docs/PRIVACY.md, skills/story-continuity/SKILL.md,
-skills/vertical-video/SKILL.md, skills/persian-copy/SKILL.md and the
-specified episode's inputs and fixed character/world/font references.
-Verify the actual revision, input hashes, episode number and state
-provenance. Stop if files, assets, evidence or hashes conflict.
+Read the supplied immutable public source as reference only. If the
+revision, episode, input/state hashes or reference files cannot be
+verified, stop and name the limitation. Do not silently load a
+different branch, infer missing facts, or mutate the source. Use
+brand/reference-index.json to discover the fixed and changing pack.
 
-Run the included renderer according to PORTABLE_RENDER.md; do not
-substitute a paid service, invent new media, rewrite the story,
-change numerical outcomes, expose personal information, install
-unapproved software, or publish anything. If this environment cannot
-execute the renderer, an explicitly reported storyboard fallback is
-acceptable as a review artifact only, not as a completed MP4.
+Fixed visual identity (same for every episode):
+- Read brand/character/IDENTITY.md, brand/character/identity.json and
+  web/character/zero.mjs as Sefr's primary identity/geometry reference.
+- Read or inspect the code-defined 3D world and camera/prop maps in
+  web/, including web/world/apartment.mjs. Use supplied code-derived
+  model and scene views for spatial and visual guidance where supported.
+- Preserve the original scripted character's recognizable silhouette,
+  face, dark hair, color palette, clothing, scale and attitude. Keep
+  established geography, lighting and prop positions consistent except
+  for events explicitly reflected in canonical episode data.
+- Supporting Mina/Farhad models in web/character/supporting.mjs and
+  planned neighborhood in web/world/neighborhood.mjs are reserved
+  future reference assets only. Do not show or speak for either new
+  character or reveal reserved locations before authorized by the
+  episode's canonical state. The first episode is Sefr's alone.
+- No new face/outfit by stylistic accident; no real person, unrelated
+  style, photorealistic transformation or historical raster/Foley
+  prototype as reference. Original generated images can be auxiliary
+  art only; never substitute them for authored character/world geometry.
 
-Produce (using what the included renderer actually supports):
-- episode-[EPISODE_ID].mp4, vertical 1080 x 1920, 30 fps, H.264
-  and AAC 48 kHz when audio is present;
-- episode-[EPISODE_ID]-cover.jpg;
-- exact caption.fa.txt;
-- render-result.json, preview keyframes, and concise verification evidence.
+Fixed voice identity:
+- Read brand/voice/VOICE_BIBLE.md, brand/voice/voices.json and
+  skills/voice-continuity/SKILL.md.
+  Preserve the distinct permanent fictional voice direction/slot for
+  each character, plus a separate consistent narrator. A production
+  slot is not a verified Google voice identifier.
+- Voice only the script's designated active speakers, not planned
+  future cast. Episode one uses Sefr's designated voice; only use the
+  distinct narrator on lines explicitly assigned to that narrator.
+  Keep each timbre, register, delivery, Persian dialect
+  and personality consistent across episodes. Never reuse another
+  character's voice, mimic a real person, or invent an assigned
+  provider voice ID. If persistent voice control is unavailable,
+  disclose it to the owner rather than claim continuity.
 
-All audience-visible text is natural Persian in correct RTL layout.
-Use the approved fictional protagonist, consistent environment and
-licensed assets. Review actual playback, motion, timing, crop,
-typography, story continuity, vote/count accuracy and audio rights.
-If narration is absent, mark it as absent. Do not call ambient effects
-or text a spoken narration. Clearly label synthetic fixtures and never
-treat them as a published episode.
+Changing episode inputs and actual Google production:
+- Read the specified validated inputs, scene/action storyboard,
+  narration.fa.txt, caption.fa.txt and cover spec. Canonical state,
+  data availability and vote outcomes are immutable facts. Never
+  invent engagement, audience identities, choices or events. Episode
+  one has no previous vote. Show actual consequence in later episodes.
+- Generate the final Reel in Google as HTML/code-based, frame-by-frame
+  animation with genuine continuous character/object movement and
+  spatial/camera continuity, following the 3D geometry, pose/expression
+  and camera/action references. Do not treat views as a slideshow,
+  raster-only animation, or disconnected image-to-image montage.
+- Generate actual original Persian speech from the approved script;
+  synchronize character dialogue, narrator where designated, mouth
+  timing as appropriate, cinematic sound effects and appropriate
+  original/authorized music. No protected music or unauthorized voice.
+  Do not add a speaking character or alter canon based on an aesthetic
+  choice. Keep voice and meaningful sound intelligible over music.
+- All spoken words, on-screen text, labels, subtitles and caption must
+  be fluent Iranian Persian. Use Persian digits, readable RTL shaping
+  and AI/fiction disclosure. No English hashes or technical identifiers
+  in audience content.
 
-Return downloadable output files and truthful verification results to
-the owner. If the requested output cannot be created or checked,
-state what is missing. Do NOT push code, modify canonical state,
-schedule posts or publish to Instagram.
+Output goal:
+- One genuine finished vertical Reel (9:16, preferably 1080 x 1920
+  at 30 fps, around 20–35s where supported) created through the Google
+  HTML/code-based animation-and-audio workflow, with actual animated
+  movement, spoken Persian dialogue/narration and readable subtitles.
+- One clear portrait cover consistent with the code-defined character.
+- Exact approved Persian caption and declared voting options, default
+  and cutoff. Never invent a deadline; ask the owner if missing.
+- Return actual downloadable media. Disclose real limitations,
+  including duration, resolution, code/voice control, audio mismatch,
+  missing narration, timing drift or unsupported output. A written
+  description, still image or local slideshow is not a finished Reel.
+
+No posting, account access, arbitrary data uploads, source mutation,
+paid charges without authorization, protected music or fabricated
+results. Do not publish without separate explicit owner permission.
+The owner reviews the real media and handles manual publication.
 ```
 
-The owner is the final reviewer and publisher. A source link alone is not evidence that the video was rendered.
+## Verification
+
+A Google-produced output must be checked for real HTML/code-based frame-animation approach where inspectable, persistent character design, geography, movement, speaker-by-speaker audibly distinct Persian voices consistent with the prior approved voice reference, stable narrator when assigned, sound/music synchronization and rights, readable RTL text, canon, AI disclosure and cover grid crop. Compare with the coded reference, not historical raster preview. If a Google interface only returns a still, prompt, unsupported clip, voice that cannot be persisted, or unverified production approach, report the limitation honestly and do not mark the episode complete. No video or voice slot is validated by this prompt alone.

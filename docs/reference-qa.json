@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "views": 13,
+  "different_render_hashes": 13,
+  "avatar_size": [
+    1080,
+    1080
+  ],
+  "vertical_size": [
+    1080,
+    1920
+  ],
+  "mobile_overflow": false,
+  "mismatched_episode_rejected": true,
+  "reserved_references_verified": 4,
+  "external_requests": [],
+  "page_errors": [],
+  "browser": "143.0.7499.0"
+}

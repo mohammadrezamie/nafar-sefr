@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as T from '../vendor/three.module.min.js';
+import {createNeighborhood,NEIGHBORHOOD_IDENTITY} from './neighborhood.mjs';
+function evidence(group){let meshes=0,textures=0;group.updateMatrixWorld(true);group.traverse(o=>{if(o.isMesh){meshes++;if(o.material.map)textures++;}});const bounds=new T.Box3().setFromObject(group);return {meshes,textures,bounds:[bounds.min.toArray(),bounds.max.toArray()]};}
+test('reserved neighborhood is deterministic, genuine geometry and reference-only',()=>{let a=createNeighborhood(T),b=createNeighborhood(T);assert.deepEqual(evidence(a.group),evidence(b.group));assert.equal(a.identity,NEIGHBORHOOD_IDENTITY);assert.equal(a.identity.canonical,false);assert.equal(a.identity.referenceOnly,true);assert.ok(evidence(a.group).meshes>350);assert.equal(evidence(a.group).textures,0);});
+test('four distinct fictional dwellings and tea corner are stable authored objects',()=>{const {group,identity}=createNeighborhood(T);assert.equal(identity.buildings.length,4);for(const def of identity.buildings){const o=group.getObjectByName(def.id);assert.ok(o,def.id);assert.deepEqual(o.position.toArray(),def.center);}assert.ok(group.getObjectByName('cafe furniture'));assert.ok(group.getObjectByName('street tree'));assert.ok(group.getObjectByName('bench'));assert.ok(group.getObjectByName('stone alley'));});

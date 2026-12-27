@@ -4,9 +4,9 @@ import argparse, hashlib, json, re, subprocess, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOP = {"README.md", "LICENSE", "AGENTS.md", "PORTABLE_RENDER.md", "RENDER_PROMPT.md",
-       "UPDATE_PROMPT_TEMPLATE.md", "package.json", "package-lock.json", "requirements.txt", ".gitignore"}
-DIRS = {"brand", "docs", "episodes", "skills", "src", "state", "tests", "scripts"}
-EXT = {".md", ".txt", ".json", ".mjs", ".js", ".py", ".png", ".jpg", ".jpeg", ".ttf", ".woff2", ".svg"}
+       "UPDATE_PROMPT_TEMPLATE.md", "package.json", "package-lock.json", ".gitignore"}
+DIRS = {"brand", "docs", "episodes", "skills", "src", "state", "tests", "scripts", "web"}
+EXT = {".md", ".txt", ".json", ".mjs", ".js", ".py", ".png", ".jpg", ".jpeg", ".ttf", ".woff2", ".svg", ".html", ".css", ".glsl", ".woff"}
 DENIED = {"__pycache__", "node_modules", "private", "private-data", "raw-comments", "credentials",
           "tokens", "insights-exports", "out", "renders", "previews", ".git"}
 def list_source():
@@ -14,10 +14,8 @@ def list_source():
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file() or path.is_symlink(): continue
         rel = path.relative_to(ROOT)
-        if rel.as_posix() in {"brand/previews/episode-0001-contact-sheet.jpg", "brand/previews/fixture-branch-contact-sheet.jpg"}:
-            result.append(rel); continue
         if any(part in DENIED or part.startswith(".env") for part in rel.parts): continue
-        if rel.as_posix() == ".github/workflows/ci.yml":
+        if rel.as_posix() == ".github/workflows/ci.yml" or (rel.parts[:2]==("web","vendor") and rel.name in {"LICENSE","LICENSE.txt","LICENSE.md"}):
             result.append(rel); continue
         if rel.as_posix() in TOP or (rel.parts[0] in DIRS and path.suffix.lower() in EXT):
             result.append(rel)
