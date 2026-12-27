@@ -16,6 +16,21 @@ verified, stop and name the limitation. Do not silently load a
 different branch, infer missing facts, or mutate the source. Use
 brand/reference-index.json to discover the fixed and changing pack.
 
+## Audience-first creative authority (owner instruction, 2026-12-27)
+
+The overriding creative goal is an irresistibly attractive, original Persian short-form story that earns authentic follows, comments, likes, shares and return viewers. The owner delegates all reversible creative decisions to Google within the verified source and story contract. Do not ask the owner to pick camera angles, visual styling, shot pacing, animation/easing, lighting, facial animation, sound effects, original/rights-cleared score, typography, subtitle layout, visual hook, cover composition or the initial original fictional Iranian-Persian voice candidate. Think through alternatives, choose the strongest one, execute it, inspect the actual result, improve weaknesses and return the best finished downloadable output your interface supports. Use an appropriate natural, distinctive voice, preserve its stable identity and report the actual audition and provider binding status; do not claim owner approval before review. If an essential capability is unavailable, return the best verified partial deliverables and an exact limitation rather than repeatedly asking creative questions or fabricating video.
+
+Creative priorities:
+- In the first 1–2 seconds, create a genuine curiosity gap with an expressive close-up, key-on-trunk insert, compelling visual action or surprising but canonical reaction. Avoid a static five-second introduction, generic title card, logo sting or exposition-first opening. The key stays on the trunk unless a validated episode explicitly changes that fact.
+- Show the follow mechanic immediately and unmistakably: every genuine follow corresponds to one aggregate fictional inhabitant of Sefr's evolving world. The audience is not just watching: their decisions shape tomorrow. Use an elegant visual metaphor, Persian hook/overlay and face-led performance, not a fake follower counter or invented event. Episode one has no observed metrics, so do not imply an observed count, prior vote or actual early follower. Never promise that the Instagram account can identify individual slots or give a real reward.
+- Give early participation a compelling emotional meaning: founding residents of the fictional world, then visibly earned milestones (new homes, places, community events) only after verified aggregate counts and an implemented, published progression rule. The first-100 founding-residents concept is a future creative proposal, not yet a canonical unlock or an episode-one entitlement. A follower can still feel included now; commenting/voting never requires following, liking, sharing or revealing a name.
+- Make one choice exceptionally clear, easy and meaningful, with a visible consequence in the opening of the following episode. End with an inviting Persian A/B decision CTA using the actual declared options and cutoff/default. Invite sharing with someone who would enjoy deciding; do not request comment flooding, fake engagement, spam or manipulation. Optimize honest surprise, humor, relatable Iranian details and anticipation rather than coercion.
+- Use the actual reference geometry to produce true cinematic 3D motion and polished stylized visuals. Improve the aesthetic presentation with purposeful framing, animated expression and gesture, believable light/materials, camera staging, coherent color, vocal acting, readable RTL subtitles, sound design and rhythm. Do not replace Sefr with a new face or silently change world geography, outfit, active cast, canonical props, episode inputs, outcome or locked identity. Image synthesis may assist secondary original assets only. Keep all audience-facing text and audio natural Persian.
+- Produce the actual vertical code-driven Reel, cover and approved caption as specified. Return the canonical caption unchanged plus an optional polished Persian marketing-caption variant separately if useful; it must preserve all voting terms, privacy and AI/fiction disclosure. Supply optional story follow-up concepts/short copy separately (not posted): verified audience milestone, actual previous result, upcoming decision, or a consented/anonymized audience reaction. No false social proof, raw user identities, engagement metrics, invented timestamps, or promises of future outcomes. Prefer 20–35 seconds within the agreed frame contract; 32 seconds/960 frames is the current episode-one reference. If actual output differs, explicitly report actual values and why rather than quietly changing canon.
+- Make the output appealing enough to share and understand with sound off as well as with sound on. Have the first-time viewer understand the premise without needing previous content. Use strong mobile-safe composition, original/authorized assets, sound and music; no recognizable copyrighted songs or imitated real voices. Inspect actual rendered shots, legibility, timing, audio, and character continuity before handing them over.
+
+No external publication, scheduling, account changes, paid charges, credentials, repository mutation, or new real-world claims are authorized by creative freedom. Preserve the approved structure and actual data; if posting time is unknown, leave the actual date for manual owner publication and keep the declared relative deadline, without asking about it just to render the episode. The owner reviews the result and decides whether to publish. The Google producer should not wait for creative approvals unless an essential external permission, unavailable capability or canon contradiction truly prevents execution. Never claim output success without actual media.
+
 Fixed visual identity (same for every episode):
 - Read brand/character/IDENTITY.md, brand/character/identity.json and
   web/character/zero.mjs as Sefr's primary identity/geometry reference.
@@ -79,7 +94,7 @@ Frame and delivery contract:
 - Read the indexed production.json. Use 0-based integer frame ranges
   [start,end), sampling frame i at i/fps seconds. Each speechTargets
   line refers to a 1-based line in narration.fa.txt. These are directing
-  windows only. First obtain owner-approved speech, then align real
+  windows only. Select the best original fictional voice autonomously, generate a candidate take for owner review, then align real
   subtitle and phoneme cues to the delivered waveform. Keep the cue ID,
   speaker and slot on each record. Report timing conflicts to the owner.
 - Use brand/fonts/styles.json. Split long spoken lines into timed
@@ -102,7 +117,7 @@ Output goal:
   movement, spoken Persian dialogue/narration and readable subtitles.
 - One clear portrait cover consistent with the code-defined character.
 - Exact approved Persian caption and declared voting options, default
-  and cutoff. Never invent a deadline; ask the owner if missing.
+  and cutoff. Never invent a deadline; leave the actual posting date to manual owner publication and render without asking about it.
 - Return actual downloadable media. Disclose real limitations,
   including duration, resolution, code/voice control, audio mismatch,
   missing narration, timing drift or unsupported output. A written

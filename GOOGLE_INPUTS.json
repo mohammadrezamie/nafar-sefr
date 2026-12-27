@@ -85,8 +85,8 @@
   ],
   "files": {
     "RENDER_PROMPT.md": {
-      "bytes": 8231,
-      "sha256": "bb1247c215571adff75f787a2c998a6f94655d6106635a003573f32715094852"
+      "bytes": 13942,
+      "sha256": "9287ff1fb11fab4df86a996213de90a8839e7d0dc54d7f0b77456a517c05a693"
     },
     "brand/ASSET_MANIFEST.md": {
       "bytes": 2815,
@@ -233,8 +233,8 @@
       "sha256": "fad87828f2b5a4ccf4ae416a308992e6f527157b48aa84f89b1ec50bfb90cad8"
     },
     "docs/GROWTH_PLAYBOOK.md": {
-      "bytes": 8017,
-      "sha256": "db275ce4f278efdd5c793a1cea2eaf2e61b0b8e5e146d43ac52697e537d1d293"
+      "bytes": 9363,
+      "sha256": "80f25190ec104ea8b2ac33ca78a33a9a47870afe19d6709a6c6967245d196b22"
     },
     "docs/PRIVACY.md": {
       "bytes": 2963,
@@ -389,12 +389,12 @@
       "sha256": "4c02ff003912b0adb57aae1895856ad1988a0d66a310ec32df5b614b5cfaf25f"
     },
     "episodes/0001/GOOGLE_PROMPT.md": {
-      "bytes": 5099,
-      "sha256": "2eb9588110d409731fdd53858caae15cd7f9283bc1163a93b6fe382ab2def9c3"
+      "bytes": 5196,
+      "sha256": "f4bdadced75b1a5d526d28ac1808dc4e1a5facb91b32dda8b03a3a82665b887d"
     },
     "GOOGLE.md": {
-      "bytes": 16295,
-      "sha256": "46207663557ab5e9c53c823bc5ccf366e7e55de342e17c60e3bd3243f09ec871"
+      "bytes": 22082,
+      "sha256": "fd1e705f9257c93636fce64d749e7f286d5f6d307c8871ca930ae778175ace0d"
     }
   }
 }

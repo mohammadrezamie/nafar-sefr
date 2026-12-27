@@ -6,6 +6,10 @@ Maintain Nafar Sefr's original, persistent, code-defined 3D characters, voice id
 
 Before work, read `docs/DEVELOPMENT_MANDATE.md` in full. It is the comprehensive owner requirements and implementation backlog; distinguish requirements from evidence. Use parallel, independently scoped subagents/worktrees where supported, with one integration lead and maximum practical speed and quality. Preserve every test and all current canon. Before work, read `docs/MASTERPLAN.md`, `docs/RULES.md`, `docs/EDITORIAL.md`, `docs/PRIVACY.md`, the character identity specification and appropriate skills. The source of visual truth is `brand/character/IDENTITY.md`, `brand/character/identity.json`, `web/character/zero.mjs`, and the world/scene code in `web/`. Discover the complete pack via `brand/reference-index.json`. Read `brand/voice/VOICE_BIBLE.md` and `brand/voice/voices.json` for permanent fictional speech slots. Actual provider voice binding/audio must be separately demonstrated. `web/character/supporting.mjs` and `web/world/neighborhood.mjs` define planned Mina/Farhad and neighborhood references only; they do not activate any character, location or event in canon.
 
+## Audience-first creative delegation
+
+Read the audience-first creative authority in `RENDER_PROMPT.md` and the updated `docs/GROWTH_PLAYBOOK.md`. Prioritize authentic viewer belonging, first-second hooks, visible decisions, persistent identity, and meaningful verified population milestones. Google has full creative discretion on presentation decisions within canon; do not require routine aesthetic approvals or invent outcomes, engagement or publication. Future unlock proposals are not active until implemented and validated.
+
 ## Scope
 
 - Work in this repository only. No unrelated repositories, services, deployment or databases.
