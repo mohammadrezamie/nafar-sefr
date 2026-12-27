@@ -2,7 +2,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { createZeroCharacter } from './zero.mjs';
 const [pose='idle',expression='neutral']=process.argv.slice(2);
-const model=createZeroCharacter(THREE,{pose,expression});
+const model=createZeroCharacter(THREE,{pose,expression,performance:true});
 model.group.updateMatrixWorld(true);
 const meshes=[];
 model.group.traverseVisible(object=>{
@@ -17,4 +17,4 @@ model.group.traverseVisible(object=>{
   const index=object.geometry.index?.array??Array.from({length:pos.count},(_,i)=>i);
   meshes.push({id:object.name,color:object.material.color.getHexString(),positions:vertices,normals,indices:Array.from(index)});
 });
-process.stdout.write(JSON.stringify({revision:model.identity.revision,pose,expression,meshes}));
+process.stdout.write(JSON.stringify({revision:model.identity.revision,geometryRevision:model.geometryRevision,pose,expression,meshes}));

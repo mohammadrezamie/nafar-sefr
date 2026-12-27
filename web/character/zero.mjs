@@ -1,3 +1,4 @@
+import { addPerformance } from "./performance.mjs";
 /* Original parametric Sefr character. Inject the pinned Three.js namespace. */
 export const ZERO_IDENTITY = Object.freeze({
   revision: 'zero-3d-v1', id: 'sefr', name: 'صفر', fictional: true,
@@ -179,5 +180,6 @@ export function createZeroCharacter(THREE, options={}) {
   setPose(options.pose??'idle');setExpression(options.expression??'neutral');
   // Consumers can inspect named joints, but animation is not performed automatically.
   group.userData.identityRevision=ZERO_IDENTITY.revision;
+  if(options.performance) return addPerformance({THREE,group,torso,head,arms,legs,eyes,brows,mouths,materials,mat,mesh,tube,joint,ell,setPose,setExpression,identity:ZERO_IDENTITY});
   return {group,setPose,setExpression,identity:ZERO_IDENTITY};
 }
