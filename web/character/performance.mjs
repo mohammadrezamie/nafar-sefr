@@ -8,7 +8,7 @@ export const phonemes=Object.freeze({
 // jaw excursion, lip half-width, protrusion, exposed enamel, tongue
 const shapes={
   REST:[0,.036,0,0,0], MBP:[0,.032,.003,0,0], A:[.039,.042,0,.006,.010],
-  I:[.013,.051,0,.006,0], O:[.028,.024,.009,.002,.003], U:[.015,.016,.013,0,0],
+  I:[.013,.051,0,.006,0], O:[.028,.024,.006,.002,.003], U:[.015,.016,.008,0,0],
   FV:[.007,.036,.001,.006,0], E:[.021,.045,0,.006,.003], L:[.024,.033,0,.005,.014]
 };
 export const actions=Object.freeze(['idle','wave','walk','point','think','sit','stand','reach','hold','pickup','turn']);
@@ -125,6 +125,11 @@ export function addPerformance(rig){
   const pupils=eyes.map(eye=>{
     const iris=joint(eye,0,0,0,'gaze');
     for(const id of ['iris','pupil','catchlight'])iris.add(eye.getObjectByName(id));
+    // Bed the iris in the sclera even at the gaze limits.
+    eye.getObjectByName('eye white').scale.z=.017;
+    iris.getObjectByName('iris').position.z=.014;
+    iris.getObjectByName('pupil').position.z=.019;
+    iris.getObjectByName('catchlight').position.z=.021;
     tube(eye,[[-.04,0,.004],[-.021,.018,.012],[0,.022,.014],[.021,.018,.012],[.04,0,.004]],.003,m.brow,'lash line');
     return iris;
   });
@@ -141,7 +146,7 @@ export function addPerformance(rig){
     const blink=clamp(value('blink',1-smooth(Math.abs(frame%108-82)/3)));
     eyes.forEach((eye,i)=>{
       eye.scale.y*=1-.96*blink;
-      pupils[i].position.set(value('gazeX')*.014,value('gazeY')*.005,0);
+      pupils[i].position.set(value('gazeX')*.014,value('gazeY')*.005,-.002*value('gazeX')**2);
       brows[i].brow.position.y+=value('brow')*.012;
     });
     return name;
