@@ -1,7 +1,7 @@
 {
   "status": "pass",
-  "views": 13,
-  "different_render_hashes": 13,
+  "views": 14,
+  "different_render_hashes": 14,
   "avatar_size": [
     1080,
     1080
@@ -15,5 +15,5 @@
   "reserved_references_verified": 4,
   "external_requests": [],
   "page_errors": [],
-  "browser": "143.0.7499.0"
+  "browser": "156.0.8078.79"
 }

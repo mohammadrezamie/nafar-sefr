@@ -25,7 +25,8 @@
           <button type="button" data-view="back" aria-pressed="false"><span class="icon">○</span> پشت</button>
           <button type="button" data-view="key" aria-pressed="false"><span class="icon">✧</span> کلید</button>
           <button type="button" data-view="door" aria-pressed="false"><span class="icon">▣</span> درگاه</button>
-          <button type="button" data-view="avatar" aria-pressed="false" class="wide"><span class="icon">◎</span> تصویر پروفایل</button>
+          <button type="button" data-view="face" aria-pressed="false">نمای نزدیک چهره</button>
+          <button type="button" data-view="avatar" aria-pressed="false"><span class="icon">◎</span> تصویر پروفایل</button>
         </div></fieldset>
         <fieldset><legend>مراجع توسعهٔ آینده</legend><div class="future-intro">هنوز وارد داستان نشده‌اند.</div><div class="views" id="future-views">
           <button type="button" data-view="neighborhood" aria-pressed="false"><span class="icon">▥</span> نمای محله</button>
@@ -33,7 +34,12 @@
           <button type="button" data-view="mina" aria-pressed="false"><span class="icon">●</span> مینا</button>
           <button type="button" data-view="farhad" aria-pressed="false"><span class="icon">●</span> فرهاد</button>
         </div></fieldset>
-        <fieldset><legend>حالت شخصیت</legend><div class="select-grid"><label>ژست<select id="pose"><option value="idle">ایستاده</option><option value="wave">سلام</option><option value="walk">قدم‌زدن</option><option value="think">فکرکردن</option><option value="point">اشاره</option></select></label><label>حالت چهره<select id="expression"><option value="neutral">خنثی</option><option value="happy">خوشحال</option><option value="curious">کنجکاو</option><option value="concerned">نگران</option></select></label></div></fieldset>
+        <fieldset><legend>حالت شخصیت</legend><div class="select-grid"><label>ژست<select id="pose"><option value="idle">ایستاده</option><option value="wave">سلام</option><option value="walk">قدم‌زدن</option><option value="think">فکرکردن</option><option value="point">اشاره</option><option value="sit">نشستن</option><option value="stand">بلند شدن</option><option value="reach">دست دراز کردن</option><option value="hold">نگه داشتن</option><option value="pickup">برداشتن</option><option value="turn">چرخیدن</option></select></label><label>حالت چهره<select id="expression"><option value="neutral">خنثی</option><option value="happy">خوشحال</option><option value="curious">کنجکاو</option><option value="concerned">نگران</option></select></label></div></fieldset>
+        <fieldset id="performance"><legend>تمرین بی‌صدا · ۳۰ فریم در ثانیه</legend>
+          <label>حرکت لب<select id="viseme"><option value="">سکوت</option><option value="sequence">توالی آزمایشی</option><option value="MBP">م، ب، پ</option><option value="A">آ</option><option value="I">ای</option><option value="O">اُ</option><option value="U">او</option><option value="FV">ف، و</option><option value="E">اِ</option><option value="L">ل</option></select></label>
+          <label>فریم <output id="tick">۰</output><input type="range" dir="ltr" id="frame" min="0" max="119" value="0"></label>
+          <label><input type="checkbox" id="dolly"> حرکت دوربین در نمای سینمایی</label>
+        </fieldset>
         <fieldset><legend>خروجی مرجع</legend><button id="capture" class="capture" type="button" disabled><span aria-hidden="true">⇩</span> ذخیرهٔ تصویر مرجع</button><div class="export-format" id="export-format">۱۰۸۰ × ۱۹۲۰ پیکسل · تصویر</div></fieldset>
       </aside>
       <section class="stage" aria-label="نمای سه بعدی">

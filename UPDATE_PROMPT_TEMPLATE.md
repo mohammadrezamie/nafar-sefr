@@ -76,3 +76,5 @@ owner handles manual publication.
 The daily updater must not relabel an unverified outcome as no votes. Missing a required decision is a blocker. A successful engine run without a visible consequence or Google-ready handoff is not a completed update. Google-produced media and actual publication are separate owner-controlled gates.
 
 Retain only aggregate, public-safe evidence and exact episode provenance. Do not post private analyst working notes to issues or PRs.
+
+For live transitions include the approved announcement commit described in docs/ENGINE.md. Pass it with --published to both CLI checks. Stop if unavailable. Record opening and cutoff with time zone. The inclusive voting window includes the exact cutoff.

@@ -15,7 +15,8 @@
     ],
     "fonts": [
       "brand/fonts/NotoSansArabic-Regular.ttf",
-      "brand/fonts/NotoSansArabic-Bold.ttf"
+      "brand/fonts/NotoSansArabic-Bold.ttf",
+      "brand/fonts/Vazirmatn.woff2"
     ],
     "prompts": [
       "RENDER_PROMPT.md",
@@ -32,7 +33,8 @@
       "back",
       "key",
       "door",
-      "avatar"
+      "avatar",
+      "face"
     ],
     "poses": [
       "idle",
@@ -63,109 +65,159 @@
     "derivedReferences": [
       {
         "path": "brand/references/apartment-cinematic.png",
-        "sha256": "2dd55e320d0914c4c269fbb63c86e05fd9a5c187d893124a5ed5c1d00ef4249b",
+        "sha256": "3d4ff2d5710908676a44dffb89aaa5f6a4b9e11de4830c8320af0b74cbad9c3b",
         "width": 1080,
         "height": 1920,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
+        "source": "WebGL browser QA / cinematic-vertical.png",
         "futureReferenceOnly": false
       },
       {
-        "path": "brand/references/apartment-portrait.png",
-        "sha256": "2d58b5df36fe2ae77186b7561de1bb2771b60da8fd796ed72618abb0a62b078b",
-        "width": 1080,
-        "height": 1920,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
-        "futureReferenceOnly": false
-      },
-      {
-        "path": "brand/references/apartment-wide.png",
-        "sha256": "745c279d8e826de7fc4a10ce28c0682962133fa89d307d45c5ab6b2998af7fbe",
-        "width": 1920,
-        "height": 1080,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
-        "futureReferenceOnly": false
-      },
-      {
-        "path": "brand/references/planned-cast.png",
-        "sha256": "dc834229464462b0a1383093ac96cbfea33fe6580b85cfa45fba7060251f69e2",
-        "width": 1840,
-        "height": 690,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
-        "futureReferenceOnly": true
-      },
-      {
-        "path": "brand/references/planned-farhad-portrait.png",
-        "sha256": "d62b1abd1941dd700f43980d415d966b4d6f77f9dc965f4916afe0137768037b",
-        "width": 1080,
-        "height": 1920,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
-        "futureReferenceOnly": true
-      },
-      {
-        "path": "brand/references/planned-mina-portrait.png",
-        "sha256": "8d0d06a4d86dd7fda4219a260a922e475dabfcfbe6694b779a6717305cda5369",
-        "width": 1080,
-        "height": 1920,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
-        "futureReferenceOnly": true
-      },
-      {
-        "path": "brand/references/planned-neighborhood-cinematic.png",
-        "sha256": "95e2193e424df2538aafa031d1a5689f37f05ed499935af97a53ce188b0f649e",
-        "width": 1080,
-        "height": 1920,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
-        "futureReferenceOnly": true
-      },
-      {
-        "path": "brand/references/planned-neighborhood-portrait.png",
-        "sha256": "b845b5b0358cee78dcf1307f4c5d6f6a7d2cb5ab925842d6a3e18f1a7370b08f",
-        "width": 1080,
-        "height": 1920,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
-        "futureReferenceOnly": true
-      },
-      {
-        "path": "brand/references/planned-neighborhood-wide.png",
-        "sha256": "a4c854c3e97396273f77340cfb6c68adce99038e33055953b8593411a4b71f05",
-        "width": 1920,
-        "height": 1080,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
-        "futureReferenceOnly": true
-      },
-      {
-        "path": "brand/references/reference-lab.png",
-        "sha256": "b6e50ba9496cb10813eac6c0969063537d7fb47a95688d5ab6d1879c27045589",
-        "width": 1440,
-        "height": 1000,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
-        "futureReferenceOnly": false
-      },
-      {
-        "path": "brand/references/reference-mobile.png",
-        "sha256": "cdf418cf56de884674729e2cc5088e94db27c87b63be659ac81c589d4083a89d",
-        "width": 390,
-        "height": 1453,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
+        "path": "brand/references/key-reference.png",
+        "sha256": "eb959a0de033d82ea37065b02a3550cbb98d9b65c98232826aeda13d5f4e83f3",
+        "width": 1034,
+        "height": 630,
+        "source": "WebGL browser QA / key-reference.png",
         "futureReferenceOnly": false
       },
       {
         "path": "brand/references/zero-avatar.png",
-        "sha256": "40eb08614707af2c5c960126c1843a2cf3ce072958db6c57db509143946a1c4a",
+        "sha256": "67218b6782dc8566ed5eb5e39c9cff7fdb59993d543a6c9868eba8cfbfa7dec0",
         "width": 1080,
         "height": 1080,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
+        "source": "WebGL browser QA / nafar-sefr-avatar.png",
+        "futureReferenceOnly": false
+      },
+      {
+        "path": "brand/references/planned-cast.png",
+        "sha256": "02b81c9b03026002f1d089e25508aca3fca50d733aa5069fc63d942507f0060e",
+        "width": 1440,
+        "height": 640,
+        "source": "WebGL browser QA / planned-cast.png",
+        "futureReferenceOnly": true
+      },
+      {
+        "path": "brand/references/reference-lab.png",
+        "sha256": "0924d8b70e50aacd87b2ec1e545e689246cbb13fd8ce0bf3e2fb797f0b8eb289",
+        "width": 1440,
+        "height": 1000,
+        "source": "WebGL browser QA / reference-lab.png",
+        "futureReferenceOnly": false
+      },
+      {
+        "path": "brand/references/reference-mobile.png",
+        "sha256": "067804253db23fb1b44df3ab2a1e1437983a4f6792462682ed96bf4af23c0e5d",
+        "width": 390,
+        "height": 1697,
+        "source": "WebGL browser QA / reference-mobile.png",
+        "futureReferenceOnly": false
+      },
+      {
+        "path": "brand/references/planned-farhad-portrait.png",
+        "sha256": "86452909684029f545dcd56c4e9a0b7f0b1c7f3efa9a4ec9c46d32902fdb97b0",
+        "width": 1080,
+        "height": 1920,
+        "source": "WebGL browser QA / reserved-farhad-portrait.png",
+        "futureReferenceOnly": true
+      },
+      {
+        "path": "brand/references/planned-mina-portrait.png",
+        "sha256": "048f56313ef589ddb915d42d2eb6491358d355d131f87b66df96bbdcafbfdc40",
+        "width": 1080,
+        "height": 1920,
+        "source": "WebGL browser QA / reserved-mina-portrait.png",
+        "futureReferenceOnly": true
+      },
+      {
+        "path": "brand/references/planned-neighborhood-cinematic.png",
+        "sha256": "34448ad75c7d6aeeda12ff779b0c32eb92f726e506cc063ce699e87e05627ff1",
+        "width": 1080,
+        "height": 1920,
+        "source": "WebGL browser QA / reserved-neighborhood-cinematic-portrait.png",
+        "futureReferenceOnly": true
+      },
+      {
+        "path": "brand/references/planned-neighborhood-portrait.png",
+        "sha256": "52f99c01473dda31ee2e5772ae7ab11ad20cae1d2215cbfc4d907619b4eba7dd",
+        "width": 1080,
+        "height": 1920,
+        "source": "WebGL browser QA / reserved-neighborhood-portrait.png",
+        "futureReferenceOnly": true
+      },
+      {
+        "path": "brand/references/planned-neighborhood-wide.png",
+        "sha256": "b42456c1e7b7b647209ae33c45f973eba13ddb51208c7d9d0078e965e37f0292",
+        "width": 1920,
+        "height": 1080,
+        "source": "WebGL browser QA / reserved-neighborhood-wide.png",
+        "futureReferenceOnly": true
+      },
+      {
+        "path": "brand/references/apartment-portrait.png",
+        "sha256": "58950401c95a4aeba3959d8ed231498ba74d994c2d1fb426435644d32fa5e806",
+        "width": 1080,
+        "height": 1920,
+        "source": "WebGL browser QA / room-portrait.png",
+        "futureReferenceOnly": false
+      },
+      {
+        "path": "brand/references/apartment-wide.png",
+        "sha256": "9a29d552e2a4cebe036fda2ed827fc89be2cd3eb2f63f5d494aef41c809d34d6",
+        "width": 1920,
+        "height": 1080,
+        "source": "WebGL browser QA / room-wide.png",
+        "futureReferenceOnly": false
+      },
+      {
+        "path": "brand/references/subtitle-proof.png",
+        "sha256": "7d449d8c90cbb8574fabe30e87dff1fde4217bc18749008ba73aef011f4fb6f0",
+        "width": 360,
+        "height": 640,
+        "source": "WebGL browser QA / rtl.png",
+        "futureReferenceOnly": false
+      },
+      {
+        "path": "brand/references/zero-actions.png",
+        "sha256": "223723fc6f5f9bf765009671747357afecef09901f8981dee124379ec6f5f46f",
+        "width": 1920,
+        "height": 640,
+        "source": "WebGL browser QA / zero-actions.png",
+        "futureReferenceOnly": false
+      },
+      {
+        "path": "brand/references/zero-expressions.png",
+        "sha256": "0a828626cb5708e1d74342bab6a1565eaa14b08c205001a7eb1b300103e3f42a",
+        "width": 960,
+        "height": 1280,
+        "source": "WebGL browser QA / zero-expressions.png",
+        "futureReferenceOnly": false
+      },
+      {
+        "path": "brand/references/zero-grip.png",
+        "sha256": "f8c791b504e819c4af53adc8ec3b673c5a8c6e041749fa39032bcad57808cfa9",
+        "width": 480,
+        "height": 640,
+        "source": "WebGL browser QA / zero-grip.png",
         "futureReferenceOnly": false
       },
       {
         "path": "brand/references/zero-turnaround.jpg",
-        "sha256": "2bc378b18f13692801e4e9fbbb466186fc87af5032e87921f81d4e00f4da83a1",
-        "width": 2220,
-        "height": 1100,
-        "source": "deterministic authored 3D meshes; isolated WebGL viewer or exact CPU geometry rasterization for cast sheet",
+        "sha256": "37093a22ccfe4aba75d07147299eadc7926373d1b1dc9b4dea7613ff734c44a9",
+        "width": 1920,
+        "height": 640,
+        "source": "WebGL browser QA / zero-turnaround.jpg",
+        "futureReferenceOnly": false
+      },
+      {
+        "path": "brand/references/zero-visemes.png",
+        "sha256": "d3105304d4ad172ed9a2af6dcc5437636847082378ff92a0f253be97308bba32",
+        "width": 1440,
+        "height": 1920,
+        "source": "WebGL browser QA / zero-visemes.png",
         "futureReferenceOnly": false
       }
-    ]
+    ],
+    "typography": "brand/fonts/styles.json",
+    "geometryRevision": "sefr-performance-v2"
   },
   "variable": {
     "episode": 1,
@@ -185,7 +237,8 @@
         "sefr.fa.v1"
       ]
     },
-    "googlePrompt": "episodes/0001/GOOGLE_PROMPT.md"
+    "googlePrompt": "episodes/0001/GOOGLE_PROMPT.md",
+    "production": "episodes/0001/production.json"
   },
   "constraints": {
     "allAudienceCopy": "fa-IR",

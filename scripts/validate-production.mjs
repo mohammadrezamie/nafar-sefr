@@ -109,7 +109,7 @@ export function validateProduction(p = json(dir+'production.json')) {
   });
   for (const hash of [p.stateHash,p.inputHash]) assert(text(variable.googlePrompt).includes(hash));
   for (const file of ['brand/reference-index.json',dir+'production.json',index.characterBible,
-    'brand/fonts/Vazirmatn-LICENSE.txt','web/world/camera.mjs','web/character/performance.mjs',
+    'brand/fonts/Vazirmatn-LICENSE.txt','web/world/camera.mjs','web/world/details.mjs','web/vendor/THREE-LICENSE.txt','web/character/performance.mjs',
     index.characterModel,index.worldModel,index.viewer, fixed.voiceBible,fixed.skillsCatalog,
     fixed.growthPlaybook,fixed.plannedCast,fixed.plannedCastModel,fixed.plannedNeighborhoodModel,
     ...fixed.rules,...fixed.fonts,...fixed.prompts,'RENDER_PROMPT.md','brand/fonts/Noto-LICENSE.txt',

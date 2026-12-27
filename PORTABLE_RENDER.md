@@ -84,3 +84,7 @@ The external PORTABLE_MANIFEST.json lists every file, byte count, SHA-256 and ro
 ## Owner handoff
 
 Give Google the immutable repository tree URL ending in /tree/FULL_SHA or the above ZIP. Fill RENDER_PROMPT.md with 0001, FULL_SHA, production.stateHash, production.inputHash and episodes/0001/. Include episodes/0001/GOOGLE_PROMPT.md verbatim. Require explicit confirmation of access to the code, fonts, licenses, references and all indexed inputs before production. Stop if the ZIP fallback also fails. No private inputs are required. Owner approval of the audition and a confirmed posting date remain separate gates.
+
+After independently matching the archive SHA-256 to the release receipt, run
+`python3 scripts/handoff.py ../source.zip "$REV" > ../google-brief.txt`.
+Give Google the resulting text with the verified ZIP. The helper substitutes the five fields in the stable prompt, appends the episode prompt and checks the archive inventory, hashes, episode and revision. Internal checksums alone cannot authenticate a downloaded archive.

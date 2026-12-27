@@ -12,6 +12,14 @@ The visual source of truth is an original, inspectable HTML/JavaScript 3D scene 
 
 A developer can inspect the scene from a clean checkout. The final Reel is made through the owner's chosen Google AI interface as an HTML/code-based, frame-by-frame animation using the 3D geometry, with synchronized original voice, narrator, sound effects and appropriate original/authorized music. Original image generation may be an auxiliary art workflow only; it cannot replace the coded identity or become the authoritative video route. The repository does not render a local Reel or claim that a Google-generated video/audio output exists.
 
+## Stage-zero source review
+
+[Verification and open gates](docs/V0_EVIDENCE.md) · [Production manifest](episodes/0001/production.json) · [Immutable Google handoff](PORTABLE_RENDER.md)
+
+The lab uses sefr-performance-v2 under the unchanged zero-3d-v1 identity. Open `/web/?view=face&viseme=sequence&frame=25` for silent mouth checks or `/web/?view=front&pose=hold&frame=30&detail=grip` for the isolated key study. Select the cinematic camera and enable the camera checkbox to scrub the opening move. These controls do not advance story state.
+
+![Nine silent articulation samples](brand/references/zero-visemes.png)
+
 ## Inspect the 3D reference
 
 From the repository root, serve the public source locally (no account access or paid provider required):

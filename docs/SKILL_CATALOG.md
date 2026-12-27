@@ -37,3 +37,10 @@ The upstream files may describe external instructions, installation, paid or pro
 - [Growth playbook](GROWTH_PLAYBOOK.md): official platform recommendations, precedents, metrics and honest audience participation.
 
 For each production pass, select only relevant skills instead of loading every document indiscriminately. Verify the current repository snapshot, then inspect the episode-specific package and render plan. The owner-selected Google tool creates the actual reel; code agents maintain canonical source, not a substitute reel. If direct access or export fails, use the portable bundle and report the unsupported function honestly.
+
+## Stage-zero review additions
+
+- [Scene audit](../skills/scene-audit/SKILL.md) covers mesh continuity, socket contact, camera checks, performance counters and future glTF conversion.
+- [Timed Persian review](../skills/timed-persian-review/SKILL.md) covers actual speech alignment, WebVTT, RTL and contrast.
+
+These original MIT checklists supplement the existing story, growth, voice, camera and pinned HyperFrames references. The linked W3C, Khronos and Three.js pages were reachable during review. Blender's manual endpoint returned HTTP 403 here, so no Blender-specific procedure was adopted. No third-party automation or new JS runtime package was installed. Reject remote font loaders, automatic speech guesswork from unvowelled Persian, remote conversion services and credential-bearing CLI recipes. They would undermine offline reproducibility, timing accuracy or privacy.
