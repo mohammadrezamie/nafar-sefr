@@ -4,7 +4,7 @@ import argparse, hashlib, json, re, subprocess, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOP = {"README.md", "LICENSE", "AGENTS.md", "PORTABLE_RENDER.md", "RENDER_PROMPT.md",
-       "UPDATE_PROMPT_TEMPLATE.md", "package.json", "package-lock.json", ".gitignore"}
+       "UPDATE_PROMPT_TEMPLATE.md", "package.json", "package-lock.json", "requirements-reference.txt", ".gitignore"}
 DIRS = {"brand", "docs", "episodes", "skills", "src", "state", "tests", "scripts", "web"}
 EXT = {".md", ".txt", ".json", ".mjs", ".js", ".py", ".png", ".jpg", ".jpeg", ".ttf", ".woff2", ".svg", ".html", ".css", ".glsl", ".woff"}
 DENIED = {"__pycache__", "node_modules", "private", "private-data", "raw-comments", "credentials",
@@ -38,14 +38,19 @@ def main():
         commit = subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT, text=True).strip()
         if args.source_commit and commit != args.source_commit: parser.error("checkout SHA mismatch")
         if subprocess.check_output(["git","status","--porcelain"],cwd=ROOT,text=True).strip(): parser.error("checkout must be clean")
-        tracked = set(subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode().split("\0"))
+        tracked = set(subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode().split("\0")) - {""}
+    selected = list_source()
+    if commit:
+        selected = [rel for rel in selected if rel.as_posix() in tracked]
+        omitted = tracked - {rel.as_posix() for rel in selected}
+        if omitted: parser.error("tracked source is not in the portable allowlist: " + ", ".join(sorted(omitted)))
     manifest = {"schemaVersion":1,"episode":args.episode,"sourceCommit":commit,
                 "mode":"immutable-checkout" if commit else "local-preview-unpublished","files":{}}
     output=args.output.resolve()
     output.parent.mkdir(parents=True,exist_ok=True)
     total=0
     with zipfile.ZipFile(output,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
-        for rel in list_source():
+        for rel in selected:
             name=rel.as_posix()
             if commit and name not in tracked: continue
             data=(ROOT/rel).read_bytes()
