@@ -13,6 +13,8 @@ This repository's skills are English production references for the coding agent 
 | [Frame-by-frame HTML](../skills/frame-by-frame-html/SKILL.md) | Sample time-driven canonical 3D geometry in deterministic frames |
 | [Cinematic storyboarding](../skills/cinematic-storyboarding/SKILL.md) | Convert canon into a purposeful sequence of shots |
 | [Voice continuity](../skills/voice-continuity/SKILL.md) | Preserve speaker identity, Persian speech and sound design |
+| [Character performance](../skills/character-performance/SKILL.md) | Build and verify rig, expressions, Persian visemes and actual Google lip-sync handoff |
+| [Persian typography](../skills/persian-typography/SKILL.md) | Bundle licensed fonts, define type roles and validate RTL subtitles and covers |
 | [Instagram growth](../skills/instagram-growth/SKILL.md) | Read Insights, compare experiments and improve the story's reach honestly |
 
 ## Curated upstream technique references

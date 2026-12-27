@@ -8,8 +8,9 @@ The coding repository hands off original 3D source, stable character and voice s
 2. Fixed character identity: `brand/character/IDENTITY.md`, `brand/character/identity.json`, `web/character/zero.mjs`.
 3. Code-defined world: `web/` and its camera, scene and prop definitions; font files and applicable license notices. Supporting models `web/character/supporting.mjs` and planned neighborhood `web/world/neighborhood.mjs` are reserved references: never introduce them unless the accepted episode/state permits it. Preserve all relative paths.
 4. [Voice bible](brand/voice/VOICE_BIBLE.md) and `brand/voice/voices.json`: one permanent distinct fictional voice slot per speaker and one narrator. They are direction/identity records, not provider voice IDs or verified sound files.
-5. Changing episode inputs: validated state/input hashes, episode input, storyboard/scene mapping, exact Persian narration script, caption and cover specification.
-6. The unchanged [stable brief](RENDER_PROMPT.md), language/continuity rules and any approved code-derived reference views.
+5. Include the current implemented facial rig/viseme interface, body animation/prop controls and Persian typography assets; use the [complete development mandate](docs/DEVELOPMENT_MANDATE.md) as the required future pack/manifest checklist. Distinguish planned capability from verified files. Google must align actual Persian speech to mouth timing.
+6. Changing episode inputs: validated state/input hashes, episode input, storyboard/scene mapping, exact Persian narration script, caption and cover specification.
+7. The unchanged [stable brief](RENDER_PROMPT.md), language/continuity rules and any approved code-derived reference views.
 
 Do not trust a floating `main` URL alone. From Git, fetch the exact commit, verify `git rev-parse HEAD`, and read the appropriate episode's inputs. With a ZIP, verify its manifest, full source revision and expected file hashes when available. Do not run untrusted archived code; review it first. A filename or tag alone is not proof of identity.
 

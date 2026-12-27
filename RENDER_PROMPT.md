@@ -64,10 +64,12 @@ Changing episode inputs and actual Google production:
   raster-only animation, or disconnected image-to-image montage.
 - Generate actual original Persian speech from the approved script;
   synchronize character dialogue, narrator where designated, mouth
-  timing as appropriate, cinematic sound effects and appropriate
+  timing from the actual delivered Persian speech and phoneme/viseme cues, cinematic sound effects and appropriate
   original/authorized music. No protected music or unauthorized voice.
   Do not add a speaking character or alter canon based on an aesthetic
   choice. Keep voice and meaningful sound intelligible over music.
+- Animate the speaking actor's actual jaw, lips and viseme controls in sync with the real speech; blend expression and articulation, preserve silence for non-speakers. Use actual timed cues and the code-defined rig. If the rig or real audio alignment is unavailable, state the blocker; do not claim lip-sync from a script or generic jaw motion alone.
+- Return the actual timed speaker/viseme and subtitle cues along with media when supported. Use bundled licensed font assets and the project typography skill.
 - All spoken words, on-screen text, labels, subtitles and caption must
   be fluent Iranian Persian. Use Persian digits, readable RTL shaping
   and AI/fiction disclosure. No English hashes or technical identifiers

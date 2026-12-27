@@ -55,6 +55,8 @@ The first episode is an initial episode: there is no previous vote. Missing data
 
 ## Start here
 
+**Development agents:** start with the [complete owner development mandate](docs/DEVELOPMENT_MANDATE.md), including the facial rig, Persian lip-sync, typography, multi-agent execution and complete Google handoff. Requirements in that document are not claims of completed implementation.
+
 | Reference | Purpose |
 | --- | --- |
 | [Character identity](brand/character/IDENTITY.md) | Fixed character design and identity |
