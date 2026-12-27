@@ -177,10 +177,18 @@
       },
       {
         "path": "brand/references/zero-actions.png",
-        "sha256": "223723fc6f5f9bf765009671747357afecef09901f8981dee124379ec6f5f46f",
+        "sha256": "6f886020357460e87bc8636e8c199e35f7f675e726b5e0f84621de194619a9b9",
         "width": 1920,
         "height": 640,
         "source": "WebGL browser QA / zero-actions.png",
+        "futureReferenceOnly": false
+      },
+      {
+        "path": "brand/references/zero-contact.png",
+        "sha256": "c8e753d76fd1dea6697091aae865ed8bca878ec61fc00bdb570cac39bda7e682",
+        "width": 1440,
+        "height": 1920,
+        "source": "WebGL browser QA / zero-contact.png",
         "futureReferenceOnly": false
       },
       {

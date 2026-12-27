@@ -50,6 +50,7 @@ try:
         sheet('zero-expressions.png',[sample('face',expression=e) for e in ['neutral','happy','curious','concerned']],2)
         sheet('zero-actions.png',[sample('front',pose=a) for a in ['wave','point','sit','hold']],4)
         (out/'zero-grip.png').write_bytes(sample('front',pose='hold'))
+        sheet('zero-contact.png',[sample('three-quarter',f,a) for a,times in [('lift',(25,36,55)),('turn',(9,18,27)),('sit',(0,10,26))] for f in times],3)
         sheet('planned-cast.png',[sample(v) for v in ['front','mina','farhad']],3)
         assert sample('cinematic',0,dolly=True)!=sample('cinematic',119,dolly=True)
         assert not errors,errors

@@ -17,7 +17,7 @@ mapping={
 }
 for key in ['mina-portrait','farhad-portrait','neighborhood-wide','neighborhood-portrait']:
     mapping['reserved-'+key]='planned-'+key
-for key in ['reference-mobile','reference-lab','planned-cast','zero-actions','zero-expressions','zero-grip','zero-visemes','key-reference']:
+for key in ['reference-mobile','reference-lab','planned-cast','zero-actions','zero-contact','zero-expressions','zero-grip','zero-visemes','key-reference']:
     mapping[key]=key
 pairs={k+'.png':v+'.png' for k,v in mapping.items()}
 pairs['zero-turnaround.jpg']='zero-turnaround.jpg'

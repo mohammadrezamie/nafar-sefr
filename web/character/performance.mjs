@@ -11,7 +11,7 @@ const shapes={
   I:[.013,.051,0,.006,0], O:[.028,.024,.006,.002,.003], U:[.015,.016,.008,0,0],
   FV:[.007,.036,.001,.006,0], E:[.021,.045,0,.006,.003], L:[.024,.033,0,.005,.014]
 };
-export const actions=Object.freeze(['idle','wave','walk','point','think','sit','stand','reach','hold','pickup','turn']);
+export const actions=Object.freeze(['idle','wave','walk','point','think','sit','stand','reach','hold','pickup','turn','lift']);
 const clamp=(x,lo=0,hi=1)=>Math.max(lo,Math.min(x,hi));
 const smooth=x=>{const t=clamp(x);return t*t*(3-2*t);};
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
@@ -164,7 +164,27 @@ export function addPerformance(rig){
     const thigh=-Math.atan2(forward,down)-Math.atan2(b*Math.sin(bend),a+b*Math.cos(bend));
     hip.rotation.set(thigh,0,0);knee.rotation.x=bend;ankle.rotation.x=-thigh-bend;
   }
-  function seek(frame,options={}){
+  // Two steps around a fixed center. Solve each ankle in torso-local
+  // coordinates and compensate parent rotations so the stance sole stays flat.
+  function pivot(t){
+    const yaw=Math.PI*.5*smooth(t/1.2);
+    torso.rotation.y=yaw;
+    torso.position.y=-.021;
+    for(const leg of legs){
+      const {hip,knee,ankle,side}=leg;
+      const progress=smooth((t-(side===1?0:.6))/.6);
+      const angle=Math.PI*.5*progress-yaw;
+      const x=side*.103*Math.cos(angle)-hip.position.x;
+      const z=-side*.103*Math.sin(angle);
+      const down=.772+torso.position.y-.065*Math.sin(Math.PI*progress);
+      plant(leg,Math.hypot(x,down),z);
+      hip.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(
+        new THREE.Vector3(0,0,1),Math.atan2(x,down)));
+      ankle.quaternion.copy(hip.quaternion).multiply(knee.quaternion).invert()
+        .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),angle));
+    }
+  }
+  function sample(frame,options={}){
     const {action='idle',expression='neutral',cues=[]}=options;
     if(!actions.includes(action)||Object.values(options).some(v=>typeof v==='number'&&!Number.isFinite(v)))
       throw new RangeError('Invalid performance control');
@@ -189,7 +209,7 @@ export function addPerformance(rig){
         elbow.rotation.z+=.14*Math.sin(10*t-.7)*beat;
       }
     }
-    if(action==='turn')torso.rotation.y=Math.PI*.5*smooth(t/1.1);
+    if(action==='turn')pivot(t);
     if(action==='walk'){
       const phase=t*1.1;
       torso.position.z=.64*phase;
@@ -207,6 +227,19 @@ export function addPerformance(rig){
       torso.position.z=-(action==='pickup'?.08:.366)*f;
       for(const leg of legs)plant(leg,.769+torso.position.y,-torso.position.z);
     }
+    if(action==='lift'){
+      const raise=smooth((t-.85)/.9);
+      const bend=beat-raise;
+      torso.position.y=-.24*bend;
+      torso.position.z=-.10*bend;
+      for(const leg of legs)plant(leg,.769+torso.position.y,-torso.position.z);
+      for(const {shoulder,elbow,wrist,side} of arms){
+        shoulder.rotation.set(.03-.95*beat+.56*raise,0,side*.12*(1-beat));
+        elbow.rotation.x=-.07-1.28*raise;
+        wrist.rotation.y=side*beat*1.45;
+      }
+      head.rotation.x+=.26*bend;
+    }
     if(['reach','pickup','hold'].includes(action)){
       const {shoulder,elbow,digits}=arms[1];
       const lift=action==='pickup'?smooth((t-.85)/.72):action==='hold'?beat:0;
@@ -215,6 +248,29 @@ export function addPerformance(rig){
       for(const d of digits)d.rotation.x=-.08-1.42*(action==='pickup'?smooth((t-.7)/.15):lift);
       head.rotation.x+=.26*(beat-lift);
     }
+    group.updateMatrixWorld(true);
+    return group;
+  }
+  // Blend rotations in local joint space while keeping the current global
+  // speech clock. The outgoing pose is resampled on every random seek.
+  const nodes=[torso,head,...arms.flatMap(a=>[a.shoulder,a.elbow,a.wrist,...a.digits]),
+    ...legs.flatMap(l=>[l.hip,l.knee,l.ankle])];
+  function seek(frame,options={}){
+    const {transition}=options;
+    if(!transition)return sample(frame,options);
+    const {from,start,end}=transition;
+    if(!actions.includes(from)||!Number.isSafeInteger(start)||start<0||
+       !Number.isSafeInteger(end)||end<=start)throw new RangeError('Invalid transition');
+    if(frame>=end)return sample(frame,options);
+    sample(frame,{...options,action:from});
+    if(frame<=start)return group;
+    const before=nodes.map(n=>[n.position.clone(),n.quaternion.clone()]);
+    sample(frame,options);
+    const weight=1-smooth((frame-start)/(end-start));
+    nodes.forEach((n,i)=>{
+      n.position.lerp(before[i][0],weight);
+      n.quaternion.slerp(before[i][1],weight);
+    });
     group.updateMatrixWorld(true);
     return group;
   }

@@ -81,6 +81,36 @@ const waiting=grip.clone();
 zero.group.add(waiting);
 grip.matrixWorld.decompose(waiting.position,waiting.quaternion,waiting.scale);
 waiting.visible=false;
+// Generic rehearsal prop, never added to the apartment or episode state.
+const parcel=new THREE.Group();
+for(const [w,h,d,y,color] of [[.35,.20,.21,0,0x985732],[.36,.026,.22,.11,0xdfa457],[.038,.226,.224,.012,0x30716b]]){
+  const piece=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color}));
+  piece.position.y=y;piece.castShadow=true;parcel.add(piece);
+}
+zero.group.add(parcel);
+zero.seek(25,{action:'lift'});
+alignParcel();
+function alignParcel(){
+  const {wrist}=zero.joints.arms[1];
+  parcel.position.set(0,-.055,0).applyMatrix4(wrist.matrixWorld);
+  zero.group.worldToLocal(parcel.position);
+  parcel.position.x=0;
+}
+const contact=parcel.position.clone();
+function studioStand(x,z,height,width,depth){
+  const stand=new THREE.Group();
+  const timber=new THREE.MeshStandardMaterial({color:0x71472e});
+  function plank(w,h,d,x,y,z){
+    const piece=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),timber);
+    piece.position.set(x,y,z);piece.receiveShadow=true;piece.castShadow=true;stand.add(piece);
+  }
+  plank(width,.04,depth,0,height-.02,0);
+  for(const a of [-1,1])for(const b of [-1,1])
+    plank(.036,height-.04,.036,a*(width/2-.035),(height-.04)/2,b*(depth/2-.035));
+  stand.position.set(x,0,z);zero.group.add(stand);return stand;
+}
+const seat=studioStand(0,-.394,.409,.47,.36);
+const bench=studioStand(0,contact.z,contact.y-.1,.5,.28);
 const sequence=['MBP','A','I','O','U','FV','E','L'].map((viseme,i)=>({viseme,start:6+i*13,end:19+i*13}));
 function perform(){
   const time=Number(frame.value);
@@ -91,10 +121,17 @@ function perform(){
   grip.visible=!references[current].world&&!references[current].future&&
     (poseSelect.value==='hold'||(poseSelect.value==='pickup'&&time>=26));
   zero.seek(time,{action:poseSelect.value,expression:expressionSelect.value,cues});
+  seat.visible=['sit','stand'].includes(poseSelect.value)&&!references[current].world&&!references[current].future;
+  parcel.visible=poseSelect.value==='lift'&&!references[current].world&&!references[current].future;
+  bench.visible=parcel.visible;
+  if(parcel.visible){
+    if(time<25)parcel.position.copy(contact);
+    else alignParcel();
+  }
 }
 for(const input of [frame,mouth,dolly])input.addEventListener('input',()=>{perform();schedule();});
 function updateReferenceControls(ref){
-  const supported=ref.character?SUPPORTING_POSES:[...ZERO_IDENTITY.poses,'sit','stand','reach','hold','pickup','turn'], expressions=ref.character?SUPPORTING_EXPRESSIONS:ZERO_IDENTITY.expressions;
+  const supported=ref.character?SUPPORTING_POSES:[...ZERO_IDENTITY.poses,'sit','stand','reach','hold','pickup','turn','lift'], expressions=ref.character?SUPPORTING_EXPRESSIONS:ZERO_IDENTITY.expressions;
   for(const opt of poseSelect.options)opt.disabled=!supported.includes(opt.value);
   for(const opt of expressionSelect.options)opt.disabled=!expressions.includes(opt.value);
   if(!supported.includes(poseSelect.value))poseSelect.value='idle';if(!expressions.includes(expressionSelect.value))expressionSelect.value='neutral';

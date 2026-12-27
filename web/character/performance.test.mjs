@@ -57,3 +57,24 @@ test('stance foot remains fixed in world coordinates during travel',()=>{
     assert.ok(Math.abs(ankle.z-.16)<1e-6);
   }
 });
+test('turn alternates planted feet and keeps each stance ankle level',()=>{
+  const a=actor();
+  for(let f=0;f<=36;f++){
+    a.seek(f,{action:'turn'});
+    const {ankle}=a.joints.legs[f<18?0:1];
+    const expected=f<18?[-.103,.082,0]:[0,.082,-.103];
+    assert.ok(ankle.getWorldPosition(new T.Vector3()).distanceTo(new T.Vector3(...expected))<1e-6);
+    const up=new T.Vector3(0,1,0).applyQuaternion(ankle.getWorldQuaternion(new T.Quaternion()));
+    assert.ok(up.y>.999999);
+  }
+});
+test('body crossfade keeps speech and is independent of seek history',()=>{
+  const a=actor(), transition={from:'point',start:600,end:612};
+  const options={action:'think',transition,cues:[{start:598,end:616,viseme:'O'}]};
+  const pose=f=>snapshot(a.seek(f,options));
+  const mid=pose(606);
+  assert.deepEqual(pose(600),snapshot(a.seek(600,{...options,action:'point',transition:null})));
+  assert.deepEqual(pose(612),snapshot(a.seek(612,{...options,transition:null})));
+  assert.deepEqual(pose(606),mid);
+  assert.throws(()=>a.seek(606,{transition:{...transition,end:600}}));
+});
