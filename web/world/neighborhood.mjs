@@ -1,4 +1,5 @@
 /** Original procedural expansion preview; not part of the active episode-one story. */
+import {inlays} from './details.mjs';
 export const NEIGHBORHOOD_IDENTITY = Object.freeze({
   id:'zero-neighborhood-reserved-001', revision:1, canonical:false,
   location:'reserved-neighborhood', referenceOnly:true,
@@ -72,9 +73,42 @@ export function createNeighborhood(T) {
       const lintel=box(w*.8,.15,.13,0,2.03,z+.07,M.teal,p);
       for(let i=0;i<7;i++){let t=box(.13,.13,.025,-.67+i*.22,2.03,z+.146,i%2?M.ochre:M.cream,p);t.rotation.z=Math.PI/4;}
     }
+    // Narrow Juliet balconies, glazed tile bands and seasonal planters.
+    const trim=[];
+    if(index!==1){
+      const floor=index===0?2.45:2.33;
+      box(2.46,.085,.38,0,floor,z+.17,M.cream,p);
+      for(const y of [.12,.42])trim.push([M.black,0,floor+y,z+.34,2.4,.03,.03]);
+      for(let i=-9;i<=9;i++){
+        trim.push([M.black,i*.13,floor+.23,z+.34,.019,.42,.019]);
+        if(i%2===0)trim.push([M.brass,i*.13,floor+.255,z+.34,.063,.063,.033,0,Math.PI/4]);
+      }
+      for(const x of [-.75,.75]){
+        box(.62,.165,.22,x,floor+.13,z+.205,M.rust,p);
+        for(let i=-2;i<=2;i++){
+          orb(.093,x+i*.102,floor+.24+Math.cos(i)*.037,z+.2,i%2?M.leaf:M.leaf3,p,1);
+          orb(.052,x+i*.102,floor+.31+Math.cos(i)*.05,z+.264,i%2?M.white:M.ochre,p,1);
+        }
+      }
+    }
+    const count=Math.floor(w/.15);
+    for(let i=0;i<count;i++){
+      const x=(i-(count-1)/2)*.15;
+      trim.push([M.teal,x,h-.074,z+.024,.146,.138,.042],
+                [i%2?M.white:M.ochre,x,h-.074,z+.052,.073,.073,.016,0,Math.PI/4]);
+    }
+    inlays(T,p,'glazed cornice and rails',trim);
     // Authored rooftop object silhouettes, nothing borrowed.
     if(index!==1){box(.40,.37,.44,-.68,h+.27,-.55,M.clay,p);box(.53,.07,.53,-.68,h+.47,-.55,M.roof,p);}
     if(index===1){cylinder(.35,.38,.45,.68,h+.31,-.48,M.black,p,16);cylinder(.38,.38,.055,.68,h+.56,-.48,M.brass,p,16);}
+    if(index===0){
+      const vents=[];
+      box(.81,.76,.72,.54,h+.52,.35,M.blue,p,'roof cooler');
+      box(.91,.065,.82,.54,h+.92,.35,M.stone,p);
+      box(.42,.43,.65,.54,h+.37,-.31,M.seam,p);
+      for(let i=0;i<9;i++)vents.push([M.stone,.54,h+.30+i*.061,.724,.69,.022,.035]);
+      inlays(T,p,'cooler vents',vents);
+    }
     return p;
   }
   // A brandless corner café: canopy and tea-service silhouette instead of signage.
@@ -92,7 +126,7 @@ export function createNeighborhood(T) {
     cylinder(.11,.075,.12,0,-.025,0,M.brass,icon,18);cylinder(.14,.14,.026,0,-.095,0,M.brass,icon,20);
     const handle=new T.Mesh(new T.TorusGeometry(.048,.014,8,16),M.brass);handle.position.set(.13,-.018,.006);icon.add(handle);
     // Segmented cloth awning, tilted over the real door and window.
-    for(let i=0;i<9;i++){let a=box(.335,.035,.68,-1.46+i*.332,2.09,z+.34,i%2?M.cream:M.teal,p);a.rotation.x=-.20;box(.327,.17,.045,-1.46+i*.332,1.992,z+.68,i%2?M.cream:M.teal,p);}
+    for(let i=0;i<9;i++){let a=box(.335,.035,.68,-1.46+i*.332,2.09,z+.34,i%2?M.cream:M.teal,p);a.rotation.x=.20;box(.327,.17,.045,-1.46+i*.332,1.992,z+.68,i%2?M.cream:M.teal,p);}
     for(let x of [-1.44,1.19]){let s=box(.035,.67,.035,x,1.84,z+.34,M.brass,p);s.rotation.x=.72;}
     return p;
   }
@@ -124,5 +158,17 @@ export function createNeighborhood(T) {
   function pot(x,z){const p=new T.Group();p.position.set(x,.15,z);g.add(p);cylinder(.13,.085,.19,0,.095,0,M.rust,p);for(let i=0;i<5;i++){let a=i*2.39;let l=orb(.08,Math.sin(a)*.09,.28+(i%3)*.055,Math.cos(a)*.09,i%2?M.leaf:M.leaf2,p,1);l.scale.set(.65,1.25,.78);}}
   pot(-6.75,-.78);pot(5.1,-.9);
   for(let i=0;i<8;i++){const x=-6.85+i*1.90;if(Math.abs(x)<.8)continue;cylinder(.065,.078,.36,x,.315,2.62,M.darkWood,g,10);cylinder(.075,.075,.035,x,.51,2.62,M.brass,g,10);}
+  // Shallow stone-lined water channels at the curbs, bridged at the crossing.
+  const channels=[];
+  for(const z of [-.19,2.27]){
+    for(const sign of [-1,1]){
+      channels.push([M.base,4.14*sign,.117,z,7.2,.005,.155]);
+      for(const edge of [-1,1])channels.push([M.seam,4.14*sign,.127,z+.084*edge,7.2,.025,.023]);
+      for(let i=0;i<12;i++){
+        for(let j=0;j<4;j++)channels.push([M.black,sign*(.62+i*.605+j*.045),.129,z,.022,.018,.16]);
+      }
+    }
+  }
+  inlays(T,g,'curb channels',channels);
   return {group:g,identity:NEIGHBORHOOD_IDENTITY};
 }
