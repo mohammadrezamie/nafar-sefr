@@ -44,3 +44,12 @@ For each production pass, select only relevant skills instead of loading every d
 - [Timed Persian review](../skills/timed-persian-review/SKILL.md) covers actual speech alignment, WebVTT, RTL and contrast.
 
 These original MIT checklists supplement the existing story, growth, voice, camera and pinned HyperFrames references. The linked W3C, Khronos and Three.js pages were reachable during review. Blender's manual endpoint returned HTTP 403 here, so no Blender-specific procedure was adopted. No third-party automation or new JS runtime package was installed. Reject remote font loaders, automatic speech guesswork from unvowelled Persian, remote conversion services and credential-bearing CLI recipes. They would undermine offline reproducibility, timing accuracy or privacy.
+
+## Google production sequence
+
+1. [Shot continuity](../skills/shot-continuity/SKILL.md) for staging, in-betweens and cut inspection.
+2. [Dialogue and mix](../skills/dialogue-mix/SKILL.md) for the audition and approved dry voice.
+3. [Original score](../skills/original-score/SKILL.md) for a rights-cleared instrumental direction after dialogue timing.
+4. Return to dialogue and mix for the decoded file, then timed Persian review.
+
+These project-specific MIT v1 guides cite primary Google, Three.js, W3C, ITU and EBU documentation inspected during preparation. They contain no downloaded executables, recordings, external skill bundles or licensed standards text. No external tools, connectors or installs are authorized by a linked document.

@@ -246,6 +246,7 @@
       ]
     },
     "googlePrompt": "episodes/0001/GOOGLE_PROMPT.md",
+    "direction": "episodes/0001/direction.json",
     "production": "episodes/0001/production.json"
   },
   "constraints": {

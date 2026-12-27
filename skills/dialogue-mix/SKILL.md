@@ -1,0 +1,11 @@
+# Iranian Persian voice, effects and final mix
+
+Project-authored v1 · MIT · use for the owner's Google audition, alignment and final listening pass.
+
+1. Read the active speaker record in brand/voice/voices.json and its approved line. Confirm the selected interface supports Iranian Persian speech and durable voice control. Audition the same fictional slot on a greeting, a hesitation and a question. Request owner selection before locking it. Store the real binding and consent or rights evidence privately. Never infer a provider ID from a project slot.
+2. Record complete thoughts with natural breaths. Preserve every word. Say صفر as /sefr/. The first line sounds like a neighbor introducing himself. Let the final two questions sound equally inviting. Do not speak cue IDs, emoji, hashtags or direction notes. Compare the full take to the six pilot lines. If timing fails, redo delivery or report the conflict. Do not truncate dialogue to hit a cut.
+3. Use a single sample clock. At 48 kHz and 30 fps each picture frame spans 1,600 samples. Map actual aligned boundaries once, share adjacent boundaries and recheck after AAC encoding. Keep room tone continuous under camera cuts. Add effects only for actions actually visible or established in the environment. No key jingle from a stationary key.
+4. Keep separate dialogue, ambience, effects and original music stems. Set speech first, automate music gently around consonants and test summed mono. Measure integrated loudness and true peak on the decoded final file. Report measured values and chosen delivery target without asserting a universal platform loudness rule. Reject clipping, pumping, masked words, drift beyond two frames where measurable and wrong speaker motion.
+5. Check on a phone speaker and headphones, with captions hidden and then visible. Require a fluent listener to repeat both options correctly and confirm delivery against the locked audition.
+
+Primary links: [Google speech guidance](https://ai.google.dev/gemini-api/docs/speech-generation), [W3C Web Audio API 1.1](https://www.w3.org/TR/webaudio/), [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en). Link-only references. Interface availability must be demonstrated by the owner.

@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "episode": "0001",
+  "entry": "GOOGLE.md",
+  "fixed": [
+    "RENDER_PROMPT.md",
+    "brand/ASSET_MANIFEST.md",
+    "brand/REFERENCE_POLICY.md",
+    "brand/character/IDENTITY.md",
+    "brand/character/identity.json",
+    "brand/character/supporting.json",
+    "brand/fonts/Noto-LICENSE.txt",
+    "brand/fonts/NotoSansArabic-Bold.ttf",
+    "brand/fonts/NotoSansArabic-Regular.ttf",
+    "brand/fonts/Vazirmatn-LICENSE.txt",
+    "brand/fonts/Vazirmatn.woff2",
+    "brand/fonts/styles.json",
+    "brand/reference-index.json",
+    "brand/references/apartment-cinematic.png",
+    "brand/references/apartment-portrait.png",
+    "brand/references/apartment-wide.png",
+    "brand/references/key-reference.png",
+    "brand/references/planned-cast.png",
+    "brand/references/planned-farhad-portrait.png",
+    "brand/references/planned-mina-portrait.png",
+    "brand/references/planned-neighborhood-cinematic.png",
+    "brand/references/planned-neighborhood-portrait.png",
+    "brand/references/planned-neighborhood-wide.png",
+    "brand/references/reference-lab.png",
+    "brand/references/reference-mobile.png",
+    "brand/references/subtitle-proof.png",
+    "brand/references/zero-actions.png",
+    "brand/references/zero-avatar.png",
+    "brand/references/zero-contact.png",
+    "brand/references/zero-expressions.png",
+    "brand/references/zero-grip.png",
+    "brand/references/zero-turnaround.jpg",
+    "brand/references/zero-visemes.png",
+    "brand/voice/VOICE_BIBLE.md",
+    "brand/voice/voices.json",
+    "docs/ASSET_RIGHTS.md",
+    "docs/EDITORIAL.md",
+    "docs/GROWTH_PLAYBOOK.md",
+    "docs/PRIVACY.md",
+    "docs/RULES.md",
+    "docs/SKILL_CATALOG.md",
+    "skills/character-performance/SKILL.md",
+    "skills/cinematic-storyboarding/SKILL.md",
+    "skills/dialogue-mix/SKILL.md",
+    "skills/frame-by-frame-html/SKILL.md",
+    "skills/original-score/SKILL.md",
+    "skills/persian-copy/SKILL.md",
+    "skills/persian-typography/SKILL.md",
+    "skills/scene-audit/SKILL.md",
+    "skills/shot-continuity/SKILL.md",
+    "skills/story-continuity/SKILL.md",
+    "skills/timed-persian-review/SKILL.md",
+    "skills/vertical-video/SKILL.md",
+    "skills/voice-continuity/SKILL.md",
+    "web/character/performance.mjs",
+    "web/character/supporting.mjs",
+    "web/character/zero.mjs",
+    "web/index.html",
+    "web/styles.css",
+    "web/vendor/THREE-LICENSE.txt",
+    "web/vendor/three.core.min.js",
+    "web/vendor/three.module.min.js",
+    "web/viewer.mjs",
+    "web/world/README.md",
+    "web/world/apartment.mjs",
+    "web/world/camera.mjs",
+    "web/world/details.mjs",
+    "web/world/neighborhood.mjs"
+  ],
+  "episodeInputs": [
+    "state/world.json",
+    "episodes/0001/input.json",
+    "episodes/0001/production.json",
+    "episodes/0001/storyboard.json",
+    "episodes/0001/direction.json",
+    "episodes/0001/narration.fa.txt",
+    "episodes/0001/caption.fa.txt",
+    "episodes/0001/cover-spec.json",
+    "episodes/0001/GOOGLE_PROMPT.md"
+  ],
+  "files": {
+    "RENDER_PROMPT.md": {
+      "bytes": 8231,
+      "sha256": "bb1247c215571adff75f787a2c998a6f94655d6106635a003573f32715094852"
+    },
+    "brand/ASSET_MANIFEST.md": {
+      "bytes": 2815,
+      "sha256": "4cf0486148f1236cc387d06f0ff21a2211b9551b32f287cc2d2f97164f3ee506"
+    },
+    "brand/REFERENCE_POLICY.md": {
+      "bytes": 1209,
+      "sha256": "242438efeee23e5c1fef16b934cc4b8330aee64a404bbbec86f0632e1d1cdc36"
+    },
+    "brand/character/IDENTITY.md": {
+      "bytes": 6714,
+      "sha256": "41d994d61af1e785ea3ee83ac917239d3d36759aa0940bcdd27883d7db2b81d0"
+    },
+    "brand/character/identity.json": {
+      "bytes": 1589,
+      "sha256": "ec78da4f67069d0d419e037052f9fb37316f584611bff67c30cd0f75328c311f"
+    },
+    "brand/character/supporting.json": {
+      "bytes": 1547,
+      "sha256": "39000e5b0852145f3a568a1769341cae127b0ef92d0c25f42bbe1e1acf3e1aec"
+    },
+    "brand/fonts/Noto-LICENSE.txt": {
+      "bytes": 5208,
+      "sha256": "075f91382875da1c4b491f1facf2586f55448705133264d98ce15cab6211b125"
+    },
+    "brand/fonts/NotoSansArabic-Bold.ttf": {
+      "bytes": 252940,
+      "sha256": "ded6fc7359ca36d15d7aab9ef0c066e21ce48b26a069994d6602fa2cb9a1b952"
+    },
+    "brand/fonts/NotoSansArabic-Regular.ttf": {
+      "bytes": 244072,
+      "sha256": "504d7407d86875acf7d04dfaa0fd7524d0b8797723bc4aa18022f29db25b0b6e"
+    },
+    "brand/fonts/Vazirmatn-LICENSE.txt": {
+      "bytes": 4391,
+      "sha256": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31"
+    },
+    "brand/fonts/Vazirmatn.woff2": {
+      "bytes": 44380,
+      "sha256": "821f838a75ed3d645e1d0021794dcf0a0628d502bf21acbf5cc0b573eb3d9f1c"
+    },
+    "brand/fonts/styles.json": {
+      "bytes": 883,
+      "sha256": "5dff3381b358119b45fb73ea42b4cf009d2fc1df0db470163627bc7c8011e2b9"
+    },
+    "brand/reference-index.json": {
+      "bytes": 8726,
+      "sha256": "ad2f340768c8577573baef19fb5f0aa8c1c958d98f54ce5720fe9f1b986ec948"
+    },
+    "brand/references/apartment-cinematic.png": {
+      "bytes": 369925,
+      "sha256": "3d4ff2d5710908676a44dffb89aaa5f6a4b9e11de4830c8320af0b74cbad9c3b"
+    },
+    "brand/references/apartment-portrait.png": {
+      "bytes": 157901,
+      "sha256": "58950401c95a4aeba3959d8ed231498ba74d994c2d1fb426435644d32fa5e806"
+    },
+    "brand/references/apartment-wide.png": {
+      "bytes": 203716,
+      "sha256": "9a29d552e2a4cebe036fda2ed827fc89be2cd3eb2f63f5d494aef41c809d34d6"
+    },
+    "brand/references/key-reference.png": {
+      "bytes": 115969,
+      "sha256": "eb959a0de033d82ea37065b02a3550cbb98d9b65c98232826aeda13d5f4e83f3"
+    },
+    "brand/references/planned-cast.png": {
+      "bytes": 201685,
+      "sha256": "02b81c9b03026002f1d089e25508aca3fca50d733aa5069fc63d942507f0060e"
+    },
+    "brand/references/planned-farhad-portrait.png": {
+      "bytes": 280243,
+      "sha256": "86452909684029f545dcd56c4e9a0b7f0b1c7f3efa9a4ec9c46d32902fdb97b0"
+    },
+    "brand/references/planned-mina-portrait.png": {
+      "bytes": 247195,
+      "sha256": "048f56313ef589ddb915d42d2eb6491358d355d131f87b66df96bbdcafbfdc40"
+    },
+    "brand/references/planned-neighborhood-cinematic.png": {
+      "bytes": 321237,
+      "sha256": "34448ad75c7d6aeeda12ff779b0c32eb92f726e506cc063ce699e87e05627ff1"
+    },
+    "brand/references/planned-neighborhood-portrait.png": {
+      "bytes": 193109,
+      "sha256": "52f99c01473dda31ee2e5772ae7ab11ad20cae1d2215cbfc4d907619b4eba7dd"
+    },
+    "brand/references/planned-neighborhood-wide.png": {
+      "bytes": 267793,
+      "sha256": "b42456c1e7b7b647209ae33c45f973eba13ddb51208c7d9d0078e965e37f0292"
+    },
+    "brand/references/reference-lab.png": {
+      "bytes": 316054,
+      "sha256": "0924d8b70e50aacd87b2ec1e545e689246cbb13fd8ce0bf3e2fb797f0b8eb289"
+    },
+    "brand/references/reference-mobile.png": {
+      "bytes": 179333,
+      "sha256": "067804253db23fb1b44df3ab2a1e1437983a4f6792462682ed96bf4af23c0e5d"
+    },
+    "brand/references/subtitle-proof.png": {
+      "bytes": 99655,
+      "sha256": "7d449d8c90cbb8574fabe30e87dff1fde4217bc18749008ba73aef011f4fb6f0"
+    },
+    "brand/references/zero-actions.png": {
+      "bytes": 247077,
+      "sha256": "6f886020357460e87bc8636e8c199e35f7f675e726b5e0f84621de194619a9b9"
+    },
+    "brand/references/zero-avatar.png": {
+      "bytes": 515179,
+      "sha256": "67218b6782dc8566ed5eb5e39c9cff7fdb59993d543a6c9868eba8cfbfa7dec0"
+    },
+    "brand/references/zero-contact.png": {
+      "bytes": 465312,
+      "sha256": "c8e753d76fd1dea6697091aae865ed8bca878ec61fc00bdb570cac39bda7e682"
+    },
+    "brand/references/zero-expressions.png": {
+      "bytes": 270973,
+      "sha256": "0a828626cb5708e1d74342bab6a1565eaa14b08c205001a7eb1b300103e3f42a"
+    },
+    "brand/references/zero-grip.png": {
+      "bytes": 159095,
+      "sha256": "f8c791b504e819c4af53adc8ec3b673c5a8c6e041749fa39032bcad57808cfa9"
+    },
+    "brand/references/zero-turnaround.jpg": {
+      "bytes": 155557,
+      "sha256": "37093a22ccfe4aba75d07147299eadc7926373d1b1dc9b4dea7613ff734c44a9"
+    },
+    "brand/references/zero-visemes.png": {
+      "bytes": 768306,
+      "sha256": "d3105304d4ad172ed9a2af6dcc5437636847082378ff92a0f253be97308bba32"
+    },
+    "brand/voice/VOICE_BIBLE.md": {
+      "bytes": 5116,
+      "sha256": "77c5347553775f0b6bfddd6102d2003587f3b4ba29bf3226d6643e21a813b689"
+    },
+    "brand/voice/voices.json": {
+      "bytes": 3806,
+      "sha256": "9441cd4cd9259939daa48fed180969fbd0c35c7b19cf4925979897962baf8dd7"
+    },
+    "docs/ASSET_RIGHTS.md": {
+      "bytes": 1778,
+      "sha256": "bb66198219547dedc79094379f3ccbd5557e728067fbc0b69e26cd2cf7c4c4c4"
+    },
+    "docs/EDITORIAL.md": {
+      "bytes": 5682,
+      "sha256": "fad87828f2b5a4ccf4ae416a308992e6f527157b48aa84f89b1ec50bfb90cad8"
+    },
+    "docs/GROWTH_PLAYBOOK.md": {
+      "bytes": 8017,
+      "sha256": "db275ce4f278efdd5c793a1cea2eaf2e61b0b8e5e146d43ac52697e537d1d293"
+    },
+    "docs/PRIVACY.md": {
+      "bytes": 2963,
+      "sha256": "666d3d1679d39bd5f61a155386eb6a50547dfd67aca1bc129bd7ed065fc56662"
+    },
+    "docs/RULES.md": {
+      "bytes": 4336,
+      "sha256": "67e32d114ec91ab625bb7f32ebf11fdbd0a2db51fc4e0aaa90179155220470ed"
+    },
+    "docs/SKILL_CATALOG.md": {
+      "bytes": 7209,
+      "sha256": "1a46bdcf4813922ef8dc0a15aad408814269f470aa637f0888891700c598c6a5"
+    },
+    "skills/character-performance/SKILL.md": {
+      "bytes": 2482,
+      "sha256": "86fca1d256745251a088a20ef9a064b9d9b6d51954c18bc679c5c179ec888fc4"
+    },
+    "skills/cinematic-storyboarding/SKILL.md": {
+      "bytes": 1950,
+      "sha256": "1061e668a052ac632529ea20cb47cd98dd57af7a49798dad642a1df95923bef2"
+    },
+    "skills/dialogue-mix/SKILL.md": {
+      "bytes": 2227,
+      "sha256": "9a2a675a06fdd692356ed94dd0f93623c4d31908ef2f0acff837414c44e76162"
+    },
+    "skills/frame-by-frame-html/SKILL.md": {
+      "bytes": 3275,
+      "sha256": "7dcb4dfdbed3ab4d33115d468d6193253410d204a4a267fc74decd12c2897cbd"
+    },
+    "skills/original-score/SKILL.md": {
+      "bytes": 1754,
+      "sha256": "083fbf4f3760f6f092d97dfcf40940ff9ffa2787a3b9d73200cfeb7dbe81a4ca"
+    },
+    "skills/persian-copy/SKILL.md": {
+      "bytes": 2087,
+      "sha256": "43445d72b70b9e7ed5dc0b066dc883a22bd52fecfd5f0c81c3ecba2c80daa862"
+    },
+    "skills/persian-typography/SKILL.md": {
+      "bytes": 1107,
+      "sha256": "bf20718396c0a6b3d3a9c5ffefa84a3458938210212e920f8d31bfafe97eb2cb"
+    },
+    "skills/scene-audit/SKILL.md": {
+      "bytes": 1479,
+      "sha256": "11769f745e718ec8f9af23519490aabf62896361974d8f28ac0fba0534fe282a"
+    },
+    "skills/shot-continuity/SKILL.md": {
+      "bytes": 1549,
+      "sha256": "3d517098fddd921a87d206be49b424d80a33518597c306771d5675a55645c331"
+    },
+    "skills/story-continuity/SKILL.md": {
+      "bytes": 2495,
+      "sha256": "e8e6cbfcd958e82b76503ef5ef7b81b1bf407d9067f8d279562f2533dfc4957d"
+    },
+    "skills/timed-persian-review/SKILL.md": {
+      "bytes": 1538,
+      "sha256": "a099e744d55092fbec6df119a2ea77bef61b52ea2e208ba0f77c3d7c66bf05e5"
+    },
+    "skills/vertical-video/SKILL.md": {
+      "bytes": 2508,
+      "sha256": "226e786fb36e503b5529f9df3eab98011a03aa690692f9045696bce8785c408e"
+    },
+    "skills/voice-continuity/SKILL.md": {
+      "bytes": 2490,
+      "sha256": "99160680c36024c19fccf0627f1119782c0db6e77873df2edaf1ee00020570e9"
+    },
+    "web/character/performance.mjs": {
+      "bytes": 13740,
+      "sha256": "3f8c220c46009e70bd934c9d90ee3b80e7d33018565d50bc6b0061db9ffc8960"
+    },
+    "web/character/supporting.mjs": {
+      "bytes": 10952,
+      "sha256": "24f48f2cf9452f5af23042cf34974e7a90a0f17bfea38a0e7fc98cde7ea694de"
+    },
+    "web/character/zero.mjs": {
+      "bytes": 12787,
+      "sha256": "9f8b57384f4d2d8c96f074144f95ee4e9684d48bbaabfea9606b05806f303cee"
+    },
+    "web/index.html": {
+      "bytes": 7064,
+      "sha256": "24ccc7b6caa58574626bad5af0f0de29fbdf3038f2e70e3d681b07b6c4fae02d"
+    },
+    "web/styles.css": {
+      "bytes": 8203,
+      "sha256": "22d408a4d4a32476d6f9db110a4bd2bf50c2828bb27591040d5a58707519a86d"
+    },
+    "web/vendor/THREE-LICENSE.txt": {
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    "web/vendor/three.core.min.js": {
+      "bytes": 381124,
+      "sha256": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de"
+    },
+    "web/vendor/three.module.min.js": {
+      "bytes": 338908,
+      "sha256": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+    },
+    "web/viewer.mjs": {
+      "bytes": 20149,
+      "sha256": "bece7b689e40d00765992ccb506a1dc73f9af019ab4344c8c11674e01a0f583e"
+    },
+    "web/world/README.md": {
+      "bytes": 4428,
+      "sha256": "839c81b658d8e786b6915a030f02fe4bc394cdc0971fd3b84512f406d739f737"
+    },
+    "web/world/apartment.mjs": {
+      "bytes": 11044,
+      "sha256": "bc0e8fe94c1a69b10eceeab7637a4507889eae1d5cd08250d5ca1bd6d71bf045"
+    },
+    "web/world/camera.mjs": {
+      "bytes": 2000,
+      "sha256": "96719ad48a284edfa9c58a25155db2af2918390116352909ed9afd98d91fa893"
+    },
+    "web/world/details.mjs": {
+      "bytes": 696,
+      "sha256": "3e940fcdcbf803fcb71e2b954b46c95cad39c3d33aac9a73a5ea9b0c17703c5c"
+    },
+    "web/world/neighborhood.mjs": {
+      "bytes": 12858,
+      "sha256": "aec8fc7c177b088824504e90f6e1a8318626f1ac471115e046bb2bbd0e86b7cf"
+    },
+    "state/world.json": {
+      "bytes": 554,
+      "sha256": "e7137e1db31c8a0a817bb0d506c10735393476a9b2bf10fb30d0cf1f9e95d19d"
+    },
+    "episodes/0001/input.json": {
+      "bytes": 306,
+      "sha256": "c6ca67d2d363fbdb0c0dce0362208fcc4a79a7777b2425118e89b8476aafc0bc"
+    },
+    "episodes/0001/production.json": {
+      "bytes": 1513,
+      "sha256": "3fa728afc182158efeda6f552f741fb6d494a95c4ce31ede0d5d09032beeb7f8"
+    },
+    "episodes/0001/storyboard.json": {
+      "bytes": 3147,
+      "sha256": "cbcb47339dcafc8e5cd4a4b5f2d96f7108f4cfc149fcb163682724b3e50e7744"
+    },
+    "episodes/0001/direction.json": {
+      "bytes": 1130,
+      "sha256": "f2fd2ad42aa13b6fe88ec28aaf092efaa6fef8bf1d9688ca38270b023ce5e0e9"
+    },
+    "episodes/0001/narration.fa.txt": {
+      "bytes": 542,
+      "sha256": "5ccec4a676988f32ec1e12c0eb649b12641d72a6f12d8972e93d542fa9ab77bb"
+    },
+    "episodes/0001/caption.fa.txt": {
+      "bytes": 696,
+      "sha256": "438822f93eb7d6138f183e12694d2a502211bac232bec5d8349b1b3e1ce191f1"
+    },
+    "episodes/0001/cover-spec.json": {
+      "bytes": 457,
+      "sha256": "4c02ff003912b0adb57aae1895856ad1988a0d66a310ec32df5b614b5cfaf25f"
+    },
+    "episodes/0001/GOOGLE_PROMPT.md": {
+      "bytes": 5099,
+      "sha256": "2eb9588110d409731fdd53858caae15cd7f9283bc1163a93b6fe382ab2def9c3"
+    },
+    "GOOGLE.md": {
+      "bytes": 16295,
+      "sha256": "46207663557ab5e9c53c823bc5ccf366e7e55de342e17c60e3bd3243f09ec871"
+    }
+  }
+}

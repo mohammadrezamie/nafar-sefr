@@ -78,3 +78,10 @@ The daily updater must not relabel an unverified outcome as no votes. Missing a 
 Retain only aggregate, public-safe evidence and exact episode provenance. Do not post private analyst working notes to issues or PRs.
 
 For live transitions include the approved announcement commit described in docs/ENGINE.md. Pass it with --published to both CLI checks. Stop if unavailable. Record opening and cutoff with time zone. The inclusive voting window includes the exact cutoff.
+
+
+## Refresh the Google entry after review
+
+For the next episode preserve the previous release commit. Take only sanitized totals with the confirmed announcement, opening, cutoff, method, observed time, option totals and nullable metrics. Keep real people, raw text and credentials out. Validate the live transition against the published state. Do not populate a new story from test fixtures.
+
+Create the new episode folder with approved input, production, storyboard, direction, narration, caption, cover specification and episode brief. Update the index, active IDs, scene and validator for that approved transition. Preserve historical validators and tests. The current validator intentionally admits only the pilot. Review fixed prompts for any pilot-specific restrictions before supporting a new episode. Update README links, then run node scripts/google-entry.mjs --write and inspect the resulting GOOGLE.md and GOOGLE_INPUTS.json. Never hand-edit their generated text. Run npm run validate, npm test, browser proofs and both archive checks before promoting the new main snapshot.

@@ -1,5 +1,15 @@
 # Nafar Sefr | Person Zero
 
+## Google · start here
+
+**[Open GOOGLE.md](GOOGLE.md)** for the current episode. [Download main as ZIP](https://github.com/mohammadrezamie/nafar-sefr/archive/refs/heads/main.zip) or import [main](https://github.com/mohammadrezamie/nafar-sefr/tree/main). Either route supplies the same instructions. No manual placeholder editing or custom build is required.
+
+> Read GOOGLE.md from this snapshot. Verify GOOGLE_INPUTS.json. Produce the current episode as a downloadable code-driven 3D Reel with the approved Iranian Persian voice, synchronized mouth animation, original score, effects, Persian subtitles, matching cover and exact caption. Report unsupported steps. Do not publish.
+
+[Input inventory](GOOGLE_INPUTS.json) · [Episode plan](episodes/0001/production.json) · [Visual checks](docs/V0_EVIDENCE.md) · [Next episode workflow](UPDATE_PROMPT_TEMPLATE.md)
+
+The owner chooses the first voice audition and reviews actual output. Repository import, ZIP reading, code execution and audio/video export depend on the selected Google interface. A model that can only read text cannot complete this workflow.
+
 <p align="center"><img src="brand/references/zero-avatar.png" width="180" alt="Code-defined Sefr character"></p>
 
 **An original Persian interactive microdrama with a code-defined 3D world.**

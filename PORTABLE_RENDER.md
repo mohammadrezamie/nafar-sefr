@@ -2,6 +2,10 @@
 
 The coding repository hands off original 3D source, stable character and voice specifications, canonical state and reference instructions. It does not render or hand off an independently created local Reel. Google AI is the owner's chosen HTML/code-based frame-by-frame animation, dialogue, narration, sound and original/authorized music generation worker.
 
+## Standard owner route
+
+Open [GOOGLE.md](GOOGLE.md) first. Send the main link or the ordinary GitHub Download ZIP with the request at the top of README.md. Google resolves main once, or obtains the source SHA from the ZIP comment before extraction. It verifies GOOGLE_INPUTS.json inside the root folder. This route needs no custom portable manifest or hand-edited prompt. If an importer strips ZIP metadata, use the matching immutable GitHub link to establish the revision. Never guess a SHA from the branch name. The custom pack below is an additional audit route.
+
 ## Immutable inputs
 
 1. Exact full public Git commit SHA (or a verified source ZIP from that commit); exact episode directory.
@@ -81,7 +85,7 @@ npm run validate && npm test && node scripts/validate-production.mjs
 
 The external PORTABLE_MANIFEST.json lists every file, byte count, SHA-256 and role. Its production record mirrors episodes/0001/production.json. The two hashes inside that record use the engine's canonical JSON digest, distinct from raw file digests. The ZIP excludes itself. Never send a local-preview archive. Production validation currently admits only the initial episode. Future episodes require validated replay of prior state and new approved active IDs before enabling export.
 
-## Owner handoff
+## Optional custom archive handoff
 
 Give Google the immutable repository tree URL ending in /tree/FULL_SHA or the above ZIP. Fill RENDER_PROMPT.md with 0001, FULL_SHA, production.stateHash, production.inputHash and episodes/0001/. Include episodes/0001/GOOGLE_PROMPT.md verbatim. Require explicit confirmation of access to the code, fonts, licenses, references and all indexed inputs before production. Stop if the ZIP fallback also fails. No private inputs are required. Owner approval of the audition and a confirmed posting date remain separate gates.
 

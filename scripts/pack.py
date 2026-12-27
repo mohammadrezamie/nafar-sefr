@@ -3,7 +3,7 @@
 import tempfile, argparse, hashlib, json, re, subprocess, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-TOP = {"README.md", "LICENSE", "AGENTS.md", "PORTABLE_RENDER.md", "RENDER_PROMPT.md",
+TOP = {"GOOGLE.md", "GOOGLE_INPUTS.json", "README.md", "LICENSE", "AGENTS.md", "PORTABLE_RENDER.md", "RENDER_PROMPT.md",
        "UPDATE_PROMPT_TEMPLATE.md", "package.json", "package-lock.json", "requirements-reference.txt", ".gitignore"}
 DIRS = {"brand", "docs", "episodes", "skills", "src", "state", "tests", "scripts", "web"}
 EXT = {".md", ".txt", ".json", ".mjs", ".js", ".py", ".png", ".jpg", ".jpeg", ".ttf", ".woff2", ".svg", ".html", ".css", ".glsl", ".woff"}
@@ -39,6 +39,7 @@ def main():
         if args.source_commit and commit != args.source_commit: parser.error("checkout SHA mismatch")
         if subprocess.check_output(["git","status","--porcelain"],cwd=ROOT,text=True).strip(): parser.error("checkout must be clean")
         tracked = set(subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode().split("\0")) - {""}
+    subprocess.run(["node","scripts/google-entry.mjs"],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
     contract = json.loads(subprocess.check_output(["node","scripts/validate-production.mjs"],cwd=ROOT))
     if args.episode != str(contract["production"]["episode"]).zfill(4): parser.error("unverified episode")
     selected = list_source()
