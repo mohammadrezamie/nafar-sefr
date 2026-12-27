@@ -1,3 +1,4 @@
+import {sampleCamera} from './world/camera.mjs';
 import * as THREE from './vendor/three.module.min.js';
 import {createApartment, WORLD_IDENTITY} from './world/apartment.mjs';
 import {createZeroCharacter, ZERO_IDENTITY} from './character/zero.mjs';
@@ -14,6 +15,7 @@ const references=Object.freeze({
   back:{title:'شخصیت · پشت',description:'پیوستگی مدل مو و لباس در نمای پشت.',world:false,position:[0,1.14,-4.1],target:[0,.94,0],fov:33},
   key:{title:'جزئیات · کلید',description:'کلید برنجی روی صندوق چوبی؛ یک شیء ثابت و قابل ردیابی.',world:true,position:[-.86,1.38,.06],target:[-1.95,.57,-1.47],fov:34},
   door:{title:'جزئیات · درگاه',description:'درِ سبزآبی با آستانه و نمای کوچهٔ خیالی.',world:true,position:[2.9,1.78,1.50],target:[1.65,1.26,-2.14],fov:34},
+  face:{title:'نمای نزدیک چهره',description:'برای بررسی حرکت لب‌ها، توالی آزمایشی را انتخاب کنید و فریم را تغییر دهید.',position:[0,1.56,1.35],target:[0,1.56,0],fov:32},
   avatar:{title:'تصویر پروفایل',description:'پرترهٔ مستقیم از مدل سه‌بعدی ثابت؛ خروجی مربعی بدون رابط.',world:false,position:[0,1.52,2.45],target:[0,1.48,0],fov:26,avatar:true},
   neighborhood:{title:'مرجع توسعهٔ محله',description:'محلهٔ خیالی برای توسعهٔ آینده؛ شخصیت‌ها فقط مرجع مقیاس هستند. این مکان هنوز وارد داستان نشده است.',future:true,neighborhood:true,position:[15,10.8,17],target:[0,1.15,-.6],fov:40,wide:true},
   'neighborhood-cinematic':{title:'مرجع توسعهٔ کوچه',description:'کوچه، خانه‌ها و چای‌خانهٔ خیالی؛ نمای آزمایشی آینده، نه رخداد قسمت اول.',future:true,neighborhood:true,position:[5.2,3.5,8.6],target:[1.2,1.25,-.6],fov:48},
@@ -61,18 +63,82 @@ const sun=new THREE.DirectionalLight('#fff0d4',2.75);sun.position.set(-4,7,5);su
 const fill=new THREE.DirectionalLight('#9dced2',1.30);fill.position.set(6,3,-4);scene.add(fill);
 const rim=new THREE.DirectionalLight('#f0b86a',1.55);rim.position.set(-5,3,-6);scene.add(rim);
 const apartment=createApartment(THREE);scene.add(apartment.group);
-const zero=createZeroCharacter(THREE,{pose:'idle',expression:'neutral'});scene.add(zero.group);
+const zero=createZeroCharacter(THREE,{performance:true,pose:'idle',expression:'neutral'});scene.add(zero.group);
 const neighborhood=createNeighborhood(THREE);scene.add(neighborhood.group);
 const cast={mina:createSupportingCharacter(THREE,'mina'),farhad:createSupportingCharacter(THREE,'farhad')};
 for(const person of Object.values(cast))scene.add(person.group);
 const activeCharacter=()=>cast[references[current].character]??zero;
 const poseSelect=document.getElementById('pose'),expressionSelect=document.getElementById('expression');
+const frame=document.querySelector('#frame'), mouth=document.querySelector('#viseme'), dolly=document.querySelector('#dolly');
+// Isolated grip study. The canonical key always stays on the trunk.
+const grip=apartment.key.clone();
+grip.position.set(-.031,.045,.009);
+grip.rotation.set(Math.PI/2,0,0);
+zero.joints.arms[1].socket.add(grip);
+// Freeze the pre-contact transform so scrubbing backwards never depends on history.
+zero.seek(26,{action:'pickup'});
+const waiting=grip.clone();
+zero.group.add(waiting);
+grip.matrixWorld.decompose(waiting.position,waiting.quaternion,waiting.scale);
+waiting.visible=false;
+// Generic rehearsal prop, never added to the apartment or episode state.
+const parcel=new THREE.Group();
+for(const [w,h,d,y,color] of [[.35,.20,.21,0,0x985732],[.36,.026,.22,.11,0xdfa457],[.038,.226,.224,.012,0x30716b]]){
+  const piece=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color}));
+  piece.position.y=y;piece.castShadow=true;parcel.add(piece);
+}
+zero.group.add(parcel);
+zero.seek(25,{action:'lift'});
+alignParcel();
+function alignParcel(){
+  const {wrist}=zero.joints.arms[1];
+  parcel.position.set(0,-.055,0).applyMatrix4(wrist.matrixWorld);
+  zero.group.worldToLocal(parcel.position);
+  parcel.position.x=0;
+}
+const contact=parcel.position.clone();
+function studioStand(x,z,height,width,depth){
+  const stand=new THREE.Group();
+  const timber=new THREE.MeshStandardMaterial({color:0x71472e});
+  function plank(w,h,d,x,y,z){
+    const piece=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),timber);
+    piece.position.set(x,y,z);piece.receiveShadow=true;piece.castShadow=true;stand.add(piece);
+  }
+  plank(width,.04,depth,0,height-.02,0);
+  for(const a of [-1,1])for(const b of [-1,1])
+    plank(.036,height-.04,.036,a*(width/2-.035),(height-.04)/2,b*(depth/2-.035));
+  stand.position.set(x,0,z);zero.group.add(stand);return stand;
+}
+const seat=studioStand(0,-.394,.409,.47,.36);
+const bench=studioStand(0,contact.z,contact.y-.1,.5,.28);
+const sequence=['MBP','A','I','O','U','FV','E','L'].map((viseme,i)=>({viseme,start:6+i*13,end:19+i*13}));
+function perform(){
+  const time=Number(frame.value);
+  document.querySelector('#tick').value=faNumber(time);
+  if(activeCharacter()!==zero)return;
+  const cues=mouth.value==='sequence'?sequence:mouth.value?[{start:0,end:130,viseme:mouth.value}]:[];
+  waiting.visible=!references[current].world&&!references[current].future&&poseSelect.value==='pickup'&&time<26;
+  grip.visible=!references[current].world&&!references[current].future&&
+    (poseSelect.value==='hold'||(poseSelect.value==='pickup'&&time>=26));
+  zero.seek(time,{action:poseSelect.value,expression:expressionSelect.value,cues});
+  seat.visible=['sit','stand'].includes(poseSelect.value)&&!references[current].world&&!references[current].future;
+  parcel.visible=poseSelect.value==='lift'&&!references[current].world&&!references[current].future;
+  bench.visible=parcel.visible;
+  if(parcel.visible){
+    if(time<25)parcel.position.copy(contact);
+    else alignParcel();
+  }
+}
+for(const input of [frame,mouth,dolly])input.addEventListener('input',()=>{perform();schedule();});
 function updateReferenceControls(ref){
-  const supported=ref.character?SUPPORTING_POSES:ZERO_IDENTITY.poses, expressions=ref.character?SUPPORTING_EXPRESSIONS:ZERO_IDENTITY.expressions;
+  const supported=ref.character?SUPPORTING_POSES:[...ZERO_IDENTITY.poses,'sit','stand','reach','hold','pickup','turn','lift'], expressions=ref.character?SUPPORTING_EXPRESSIONS:ZERO_IDENTITY.expressions;
   for(const opt of poseSelect.options)opt.disabled=!supported.includes(opt.value);
   for(const opt of expressionSelect.options)opt.disabled=!expressions.includes(opt.value);
   if(!supported.includes(poseSelect.value))poseSelect.value='idle';if(!expressions.includes(expressionSelect.value))expressionSelect.value='neutral';
-  activeCharacter().setPose(poseSelect.value);activeCharacter().setExpression(expressionSelect.value);
+  document.querySelector('#performance').disabled=!!ref.character;
+  frame.value='0';mouth.value='';dolly.checked=false;dolly.disabled=current!=='cinematic';
+  if(ref.character){activeCharacter().setPose(poseSelect.value);activeCharacter().setExpression(expressionSelect.value);}
+  perform();
 }
 const presentation=new THREE.Group();presentation.name='character reference staging';scene.add(presentation);
 const floorMaterial=new THREE.MeshStandardMaterial({color:'#204447',roughness:.96});
@@ -88,14 +154,19 @@ presentation.add(halo);
 const dials={zoom:1,yaw:0,pitch:0};
 let dragging=null, pending=false;
 const target=new THREE.Vector3();const relative=new THREE.Vector3();
-function applyCamera(width,height){const ref=references[current];target.fromArray(ref.target);relative.fromArray(ref.position).sub(target);
+function applyCamera(width,height){const ref=current==='front'&&grip.visible&&q.get('detail')==='grip'
+    ? {position:[.48,1.4,1.3],target:[.24,1.18,.39],fov:32}
+    :dolly.checked?sampleCamera("opening",Number(frame.value),120):references[current];target.fromArray(ref.target);relative.fromArray(ref.position).sub(target);
   const spherical=new THREE.Spherical().setFromVector3(relative);spherical.theta+=dials.yaw;spherical.phi=THREE.MathUtils.clamp(spherical.phi+dials.pitch,.18,Math.PI-.40);
   const aspect=width/height;
   // Fit the broad physical room inside narrow phone references without clipping the cutaway.
   const fit=ref.wide?Math.max(1,Math.pow(1.35/Math.max(.3,aspect),.83)):1;
   spherical.radius=spherical.radius*fit/dials.zoom;camera.position.copy(target).add(new THREE.Vector3().setFromSpherical(spherical));camera.fov=ref.fov;camera.aspect=aspect;camera.updateProjectionMatrix();camera.lookAt(target);
 }
-function render(){const w=Math.max(1,viewport.clientWidth),h=Math.max(1,viewport.clientHeight);renderer.setSize(w,h,false);applyCamera(w,h);renderer.render(scene,camera);pending=false;}
+function render(){const w=Math.max(1,viewport.clientWidth),h=Math.max(1,viewport.clientHeight);renderer.setSize(w,h,false);applyCamera(w,h);renderer.render(scene,camera);
+  const {calls,triangles}=renderer.info.render;
+  viewport.dataset.calls=calls;viewport.dataset.triangles=triangles;
+  pending=false;}
 function schedule(){if(!pending){pending=true;requestAnimationFrame(render);}}
 function setView(v,update=true){if(!Object.hasOwn(references,v))return;current=v;const ref=references[v];dials.zoom=1;dials.yaw=0;dials.pitch=0;
   apartment.group.visible=!!ref.world;neighborhood.group.visible=!!ref.neighborhood;presentation.visible=!ref.world&&!ref.neighborhood;halo.visible=!!ref.avatar;ground.visible=!ref.avatar;plinth.visible=!ref.avatar;floorRing.visible=!ref.avatar;
@@ -117,8 +188,8 @@ function setView(v,update=true){if(!Object.hasOwn(references,v))return;current=v
 }
 // All changes are local reference-display controls. Story state is never modified.
 for(const id of ['views','future-views'])document.getElementById(id).addEventListener('click',e=>{const btn=e.target.closest('button[data-view]');if(btn)setView(btn.dataset.view);});
-document.getElementById('pose').addEventListener('change',e=>{activeCharacter().setPose(e.target.value);schedule();});
-document.getElementById('expression').addEventListener('change',e=>{activeCharacter().setExpression(e.target.value);schedule();});
+document.getElementById('pose').addEventListener('change',e=>{frame.value='30';activeCharacter()===zero?perform():activeCharacter().setPose(e.target.value);schedule();});
+document.getElementById('expression').addEventListener('change',e=>{activeCharacter()===zero?perform():activeCharacter().setExpression(e.target.value);schedule();});
 document.getElementById('zoom').addEventListener('input',e=>{dials.zoom=Number(e.target.value);schedule();});
 document.getElementById('reset').addEventListener('click',()=>setView(current));
 renderer.domElement.addEventListener('pointerdown',e=>{dragging={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId);});
@@ -127,6 +198,11 @@ renderer.domElement.addEventListener('pointerup',()=>dragging=null);renderer.dom
 function renderStill(){const ref=references[current],width=1080,height=ref.avatar?1080:1920;renderer.setPixelRatio(1);renderer.setSize(width,height,false);applyCamera(width,height);renderer.render(scene,camera);const url=renderer.domElement.toDataURL('image/png');renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));render();return url;}
 document.getElementById('capture').addEventListener('click',()=>{const btn=document.getElementById('capture');btn.disabled=true;try{const a=document.createElement('a');a.download=`nafar-sefr-${references[current].future?'reserved-':''}${current}-reference.png`;a.href=renderStill();a.click();}finally{btn.disabled=false;}});
 new ResizeObserver(schedule).observe(viewport);setView(current);
-if(q.has('pose')&&Array.from(poseSelect.options).some(o=>o.value===q.get('pose')&&!o.disabled)){poseSelect.value=q.get('pose');activeCharacter().setPose(q.get('pose'));}
-if(q.has('expression')&&Array.from(expressionSelect.options).some(o=>o.value===q.get('expression')&&!o.disabled)){expressionSelect.value=q.get('expression');activeCharacter().setExpression(q.get('expression'));}
+if(q.has('pose')&&Array.from(poseSelect.options).some(o=>o.value===q.get('pose')&&!o.disabled)){poseSelect.value=q.get('pose');if(activeCharacter()!==zero)activeCharacter().setPose(q.get('pose'));}
+if(q.has('expression')&&Array.from(expressionSelect.options).some(o=>o.value===q.get('expression')&&!o.disabled)){expressionSelect.value=q.get('expression');if(activeCharacter()!==zero)activeCharacter().setExpression(q.get('expression'));}
+if(!references[current].character){
+  if(q.has('frame'))frame.value=q.get('frame');
+  if(Array.from(mouth.options).some(o=>o.value===q.get('viseme')))mouth.value=q.get('viseme');
+  perform();
+}
 render();loading.hidden=true;document.getElementById('capture').disabled=false;document.body.dataset.ready='true';

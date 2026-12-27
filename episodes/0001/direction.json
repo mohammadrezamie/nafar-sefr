@@ -1,0 +1,18 @@
+{
+  "opening": {
+    "acting": "Start in eye contact with a hint of surprise. A small smile lands on his name. Glance toward the trunk only when the key is mentioned.",
+    "sound": "Intimate dry greeting over soft continuous room air. Leave the first words exposed."
+  },
+  "room": {
+    "acting": "Reveal the closed trunk and key in place. Follow the gaze back to Sefr. Keep the rug and doorway legible. Let the invitation feel personal.",
+    "sound": "Ease in a restrained original plucked texture. No invented footsteps or key handling."
+  },
+  "world": {
+    "acting": "Let the eyes find the open doorway before the hand points. Return attention to the viewer. Keep the camera inside the apartment.",
+    "sound": "Add a light pulse under the invitation. Keep the consonants clear. No crowd or additional voices."
+  },
+  "decision": {
+    "acting": "Look across the room, then to the threshold. Give both options equal weight. Resolve on eye contact with the two labels still readable.",
+    "sound": "Reduce the backing before the question. Leave a breath between options and a short clean tail after the last word."
+  }
+}

@@ -75,6 +75,26 @@ Changing episode inputs and actual Google production:
   and AI/fiction disclosure. No English hashes or technical identifiers
   in audience content.
 
+Frame and delivery contract:
+- Read the indexed production.json. Use 0-based integer frame ranges
+  [start,end), sampling frame i at i/fps seconds. Each speechTargets
+  line refers to a 1-based line in narration.fa.txt. These are directing
+  windows only. First obtain owner-approved speech, then align real
+  subtitle and phoneme cues to the delivered waveform. Keep the cue ID,
+  speaker and slot on each record. Report timing conflicts to the owner.
+- Use brand/fonts/styles.json. Split long spoken lines into timed
+  phrases. Storyboard captions are emphasis copy, never replacement
+  dialogue. Preserve the spoken words. Check a phone-sized crop.
+- Return delivery.json with sourceCommit, episode, inputHash, stateHash,
+  actual fps, frameCount, durationSeconds, width, height, videoCodec,
+  audioCodec, files (role, filename, bytes, SHA-256 for MP4, cover,
+  caption, subtitle VTT, cue JSON and executable HTML/3D source),
+  verified voice binding and audition evidence, music and SFX rights,
+  measured sync error in frames, manual QA results and limitations.
+  Keep provider-specific private evidence with the owner. Never include
+  secrets. Report missing items as blocked. Inspect articulation at
+  normal speed and close up, targeting at most two frames at 30 fps.
+
 Output goal:
 - One genuine finished vertical Reel (9:16, preferably 1080 x 1920
   at 30 fps, around 20–35s where supported) created through the Google

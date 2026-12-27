@@ -28,7 +28,7 @@ try:
         page.on('request',lambda r:offsite.append(r.url) if not r.url.startswith(origin) and not r.url.startswith('data:') else None)
         page.goto(url,wait_until='load',timeout=20000);page.wait_for_selector('body[data-ready=true]',timeout=25000);page.evaluate('document.fonts.ready')
         assert page.get_attribute('body','data-episode')=='1';assert page.get_attribute('body','data-future-reference')=='false';assert page.locator('#future-banner').is_hidden();page.screenshot(path=str(out/'reference-lab.png'));assert page.locator('canvas').count()==1
-        views=['room','cinematic','front','three-quarter','profile','back','key','door','neighborhood','neighborhood-cinematic','mina','farhad','avatar']; samples={}
+        views=['room','face','cinematic','front','three-quarter','profile','back','key','door','neighborhood','neighborhood-cinematic','mina','farhad','avatar']; samples={}
         for v in views:
             page.locator(f'button[data-view="{v}"]').click();page.wait_for_timeout(120)
             assert page.get_attribute('body','data-view')==v

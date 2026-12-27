@@ -53,3 +53,11 @@ python web/character/render-avatar.py /tmp/sefr-full.png --size 600 --mode full 
 ```
 
 The original Persian vocal reference is a warm, natural conversational voice, quietly humorous and never an impression or clone of a real person. The character source contains no audio generation. Technical references and filenames remain English; all text seen by the audience must be idiomatic Persian.
+
+## Performance geometry
+
+The lab and export bridge select `createZeroCharacter(THREE,{performance:true})`. The unmodified default constructor remains available for v1 comparisons. The identity revision stays zero-3d-v1. The sefr-performance-v2 implementation in web/character/performance.mjs has 103 meshes and 23,588 triangles before scene accessories. Preserve the v1 dimensions and outfit across both.
+
+Sample integer frames at 30 Hz with `actor.seek(25,{action:'idle',expression:'curious',gazeX:.1,cues:[{start:20,end:30,speaker:'sefr',viseme:'A'}]})`. Supply the full ordered cue array on every seek. Action and cues use the same frame origin. See exports actions and phonemes. Non-speaking actors stay at rest. Optional normalized controls include jaw, width, round, blink, cheek, brow, corners, turn and gazeX/Y. Explicit oral overrides are for inspection only. Never apply them over silence in production. Walk travels along local +Z. The grip socket is under joints.arms[1].socket. The isolated grip demonstration does not move the key in the apartment.
+
+For absolute body transitions pass `transition:{from:'point',start:600,end:612}` with `action:'think'`. Both actions use the same timeline and the current mouth cues. Authored camera cuts can occur independently. The walk, pivot, lift and seated exercises in the isolated studio demonstrate movement only. The stool, practice parcel and bench are absent from story views. The practice lift reaches contact at frame 25 and carries the box with the hands. A future canonical pickup needs separate blocking against the actual approved prop.

@@ -1,5 +1,15 @@
 # Nafar Sefr | Person Zero
 
+## Google · start here
+
+**[Open GOOGLE.md](GOOGLE.md)** for the current episode. [Download main as ZIP](https://github.com/mohammadrezamie/nafar-sefr/archive/refs/heads/main.zip) or import [main](https://github.com/mohammadrezamie/nafar-sefr/tree/main). Either route supplies the same instructions. No manual placeholder editing or custom build is required.
+
+> Read GOOGLE.md from this snapshot. Verify GOOGLE_INPUTS.json. Produce the current episode as a downloadable code-driven 3D Reel with the approved Iranian Persian voice, synchronized mouth animation, original score, effects, Persian subtitles, matching cover and exact caption. Report unsupported steps. Do not publish.
+
+[Input inventory](GOOGLE_INPUTS.json) · [Episode plan](episodes/0001/production.json) · [Visual checks](docs/V0_EVIDENCE.md) · [Next episode workflow](UPDATE_PROMPT_TEMPLATE.md)
+
+The owner chooses the first voice audition and reviews actual output. Repository import, ZIP reading, code execution and audio/video export depend on the selected Google interface. A model that can only read text cannot complete this workflow.
+
 <p align="center"><img src="brand/references/zero-avatar.png" width="180" alt="Code-defined Sefr character"></p>
 
 **An original Persian interactive microdrama with a code-defined 3D world.**
@@ -11,6 +21,14 @@ Nafar Sefr follows Sefr, a fictional young Iranian adult beginning a new life in
 The visual source of truth is an original, inspectable HTML/JavaScript 3D scene and persistent code-defined characters. Sefr is the initial protagonist; his identity defines appearance, geometry, scale, palette, poses and expressions. The world code defines the small apartment, props and camera views. A compact, expandable neighborhood and supporting characters Mina and Farhad are explicitly **planned references only**, not introduced story events. The same coded identity drives avatar and scene references, and a stable voice-design record assigns distinct permanent fictional voices to each character and a separate narrator. These voice slots are production identities, not validated Google voice IDs.
 
 A developer can inspect the scene from a clean checkout. The final Reel is made through the owner's chosen Google AI interface as an HTML/code-based, frame-by-frame animation using the 3D geometry, with synchronized original voice, narrator, sound effects and appropriate original/authorized music. Original image generation may be an auxiliary art workflow only; it cannot replace the coded identity or become the authoritative video route. The repository does not render a local Reel or claim that a Google-generated video/audio output exists.
+
+## Stage-zero source review
+
+[Verification and open gates](docs/V0_EVIDENCE.md) · [Production manifest](episodes/0001/production.json) · [Immutable Google handoff](PORTABLE_RENDER.md)
+
+The lab uses sefr-performance-v2 under the unchanged zero-3d-v1 identity. Open `/web/?view=face&viseme=sequence&frame=25` for silent mouth checks or `/web/?view=front&pose=hold&frame=30&detail=grip` for the isolated key study. Select the cinematic camera and enable the camera checkbox to scrub the opening move. These controls do not advance story state.
+
+![Nine silent articulation samples](brand/references/zero-visemes.png)
 
 ## Inspect the 3D reference
 

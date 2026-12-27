@@ -6,7 +6,7 @@
 
 - `room`: wide establishing camera toward the cutaway room.
 - `cinematic`: lower medium-wide camera oriented toward Zero and the room.
-- `front`, `three-quarter`, `profile`, `back`: isolated character-model reference cameras from consistent geometry.
+- `face`, `front`, `three-quarter`, `profile`, `back`: isolated character-model reference cameras from consistent geometry.
 - `key`: brass key and wooden trunk detail.
 - `door`: articulated teal door and fictional lane reference.
 - `avatar`: square, code-rendered head-and-torso portrait; never a real person's image.
@@ -40,4 +40,4 @@ The `neighborhood` and `neighborhood-cinematic` cameras are preview references o
 
 The supporting characters have their own supported posing/expression set; unsupported options are visibly disabled. No reference action can activate a scene or character in the narrative. Future use requires a validated canonical transition, source-model and index update, and human review.
 
-Run `node --test web/world/*.test.mjs` for both deterministic environments. The optional browser QA now covers 13 distinct camera render hashes in total, the four reserved reference banners, supporting option restrictions, and the same mismatch guard.
+Run `node --test web/world/*.test.mjs` for both deterministic environments. The optional browser QA now covers 14 distinct camera render hashes in total, the four reserved reference banners, supporting option restrictions, and the same mismatch guard.

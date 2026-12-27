@@ -46,3 +46,9 @@ A language or video model cannot determine the vote outcome independently of the
 ## Limitations
 
 Automated API ingestion, actor identity mapping, actual Instagram verification, paid integration, story publication and deployment are deliberately out of scope. The tests validate engine behavior against synthetic inputs only; they are not evidence of live audience activity.
+
+## Publication boundary
+
+Before a live advance, pin the owner-confirmed public announcement in a separate immutable commit at `episodes/NNNN/announcement.json` for the **previous** episode. The exact keys are `episode` (integer), `stateHash` (canonical digest), `choices` (ordered IDs), `defaultChoice`, `method`, `openedAt` and `cutoff` (zoned timestamps). Record only confirmed times. For the pilot the caption specifies 18:00 Tehran on the following local day and comment votes. Keep the approved commit SHA in the release log. No publication is assumed for episode one.
+
+Supply that full commit via `--published SHA` to both CLI validate and advance commands for live inputs. Use the exact previous state file and an unused output path. The commit must be in the local Git history. Check it against the owner's publication record before use. The CLI enforces agreement with the declared window, vote and prior digest. It cannot authenticate who posted the announcement or establish truth of counts. The lower-level advanceState API remains a pure simulation primitive. Do not use it to bypass the publication check.

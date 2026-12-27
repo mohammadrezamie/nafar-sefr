@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "locale": "fa-IR",
+  "direction": "rtl",
+  "canvas": [
+    1080,
+    1920
+  ],
+  "safeRectXYWH": [
+    96,
+    240,
+    840,
+    1260
+  ],
+  "fallback": "Noto Sans Arabic",
+  "title": {
+    "family": "Vazirmatn",
+    "weight": 850,
+    "size": 84
+  },
+  "dialogue": {
+    "family": "Vazirmatn",
+    "weight": 600,
+    "size": 56
+  },
+  "subtitle": {
+    "family": "Vazirmatn",
+    "weight": 700,
+    "size": 54,
+    "lineHeight": 80,
+    "maxLines": 2,
+    "color": "#fff9ed",
+    "background": "#092c35"
+  },
+  "sha256": {
+    "brand/fonts/NotoSansArabic-Regular.ttf": "504d7407d86875acf7d04dfaa0fd7524d0b8797723bc4aa18022f29db25b0b6e",
+    "brand/fonts/NotoSansArabic-Bold.ttf": "ded6fc7359ca36d15d7aab9ef0c066e21ce48b26a069994d6602fa2cb9a1b952",
+    "brand/fonts/Vazirmatn.woff2": "821f838a75ed3d645e1d0021794dcf0a0628d502bf21acbf5cc0b573eb3d9f1c"
+  }
+}

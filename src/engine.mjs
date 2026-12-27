@@ -184,14 +184,17 @@ export function validateState(s) {
     if (t.method === null) {
       if (t.total !== null || t.counts !== null || t.reason !== 'default-missing-vote-data') die('Invalid missing vote data');
     } else {
-      if (!['comments','native-poll'].includes(t.method) || !isObj(t.counts) || !Object.hasOwn(t.counts,t.winner)) die('Invalid aggregate votes');
+      if (!['comments','native-poll'].includes(t.method) || !isObj(t.counts) ||
+          !Object.hasOwn(t.counts,t.winner)) die('Invalid aggregate votes');
+      const choices=[GENESIS_OPTIONS,...Object.values(CHOICES).map(x=>x.next)].find(options=>
+        options.length===Object.keys(t.counts).length && options.every(k=>Object.hasOwn(t.counts,k)));
+      if (!choices) die('Invalid aggregate votes');
       for (const value of Object.values(t.counts)) count(value, 'votes');
       if (t.total !== Object.values(t.counts).reduce((a,b)=>a+b,0) || !['majority','default-no-votes','default-tie','declared-order-tie'].includes(t.reason)) die('Invalid vote tally');
-      const winnerCount = t.counts[t.winner], max = Math.max(...Object.values(t.counts));
-      const ties = Object.values(t.counts).filter(v=>v===max).length;
-      if (winnerCount!==max || (t.total===0&&t.reason!=='default-no-votes') ||
-          (t.total>0&&ties===1&&t.reason!=='majority') ||
-          (t.total>0&&ties>1&&!['default-tie','declared-order-tie'].includes(t.reason))) die('Winner or vote reason contradicts the counts');
+      count(t.total,'total votes');
+      const outcome=resolveVote({nextChoices:choices,defaultChoice:choices[0]},t);
+      if (outcome.winner!==t.winner || outcome.reason!==t.reason)
+        die('Winner or vote reason contradicts the counts');
     }
     const applied=CHOICES[t.winner];
     if (s.world.location!==applied.location || s.world.action!==applied.action ||
@@ -263,4 +266,28 @@ export function citizenAt(state,index) {
     traits:{ archetype:['maker','reader','explorer','neighbor','artist'][bits[0]%5],
       accent:['teal','amber','cream','navy'][bits[1]%4], curiosity:bits[2]%5+1 }
   };
+}
+
+// Additional publication gate. advanceState remains a pure simulation primitive.
+export function validateAnnouncement(previous,input,announcement) {
+  validateState(previous);
+  validateInput(input);
+  exactKeys(announcement,['episode','stateHash','choices','defaultChoice','method','openedAt','cutoff'],'announcement');
+  if (input.mode!=='live' || announcement.episode!==previous.episode ||
+      previous.episode!==input.previousEpisode || previous.mode==='fixture' ||
+      announcement.stateHash!==stateHash(previous) || input.previousStateHash!==announcement.stateHash ||
+      !equalArray(announcement.choices,previous.nextChoices) ||
+      announcement.defaultChoice!==previous.defaultChoice ||
+      announcement.method!==input.vote.method || announcement.cutoff!==input.cutoff)
+    die('Announcement does not match live evidence');
+  const opened=dateMs(announcement.openedAt);
+  if (opened>=dateMs(input.cutoff) || (previous.lastTransition && opened<=dateMs(previous.lastTransition.cutoff)))
+    die('Invalid announced voting window');
+  if (previous.episode===1) {
+    const local=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran',calendar:'gregory',dateStyle:'short'}).format(opened);
+    const tomorrow=new Date(Date.parse(local+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+    if (announcement.method!=='comments' || dateMs(input.cutoff)!==dateMs(tomorrow+'T18:00:00+03:30'))
+      die('Pilot requires comments until tomorrow at 18:00 Tehran time');
+  }
+  return advanceState(previous,input);
 }

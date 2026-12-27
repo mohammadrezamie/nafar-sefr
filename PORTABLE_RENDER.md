@@ -2,6 +2,10 @@
 
 The coding repository hands off original 3D source, stable character and voice specifications, canonical state and reference instructions. It does not render or hand off an independently created local Reel. Google AI is the owner's chosen HTML/code-based frame-by-frame animation, dialogue, narration, sound and original/authorized music generation worker.
 
+## Standard owner route
+
+Open [GOOGLE.md](GOOGLE.md) first. Send the main link or the ordinary GitHub Download ZIP with the request at the top of README.md. Google resolves main once, or obtains the source SHA from the ZIP comment before extraction. It verifies GOOGLE_INPUTS.json inside the root folder. This route needs no custom portable manifest or hand-edited prompt. If an importer strips ZIP metadata, use the matching immutable GitHub link to establish the revision. Never guess a SHA from the branch name. The custom pack below is an additional audit route.
+
 ## Immutable inputs
 
 1. Exact full public Git commit SHA (or a verified source ZIP from that commit); exact episode directory.
@@ -50,3 +54,41 @@ Inspect actual Google-produced playback, camera continuity, character design, ea
 ## Historical artifacts
 
 Commit `2cb66caa8ddc6f7c97acf9f02c496b642af0ac26` contains an earlier raster/Foley prototype. It is not the canonical visual reference for any new episode, and its old frames/audio/renderer must not be used by Google. Do not delete history or mistake historical artifacts for current acceptance evidence.
+
+## Release contract v2
+
+From a clean checkout of the exact reviewed revision, with Node 22+ and Python 3.12:
+
+```sh
+REV=$(git rev-parse HEAD)
+npm run validate && npm test &&
+python3 scripts/pack.py --source-commit "$REV" --episode 0001 --output ../source.zip
+```
+
+Record the printed ZIP SHA-256 separately. Compare the received archive to this digest before extracting. Verify the sourceCommit against the supplied full SHA. Use a fresh directory, preserve relative paths and inspect source before executing. Run the following in the extracted root after review:
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import hashlib, json
+manifest = json.loads(Path("PORTABLE_MANIFEST.json").read_bytes())
+assert manifest["schemaVersion"] == 2 and manifest["mode"] == "immutable-checkout"
+assert manifest["production"] == json.loads(Path("episodes/0001/production.json").read_bytes())
+assert {p.as_posix() for p in Path(".").rglob("*") if p.is_file()} == set(manifest["files"]) | {"PORTABLE_MANIFEST.json"}
+for path, item in manifest["files"].items():
+    data = Path(path).read_bytes()
+    assert len(data) == item["bytes"] and hashlib.sha256(data).hexdigest() == item["sha256"], path
+print(manifest["sourceCommit"])
+PY
+npm run validate && npm test && node scripts/validate-production.mjs
+```
+
+The external PORTABLE_MANIFEST.json lists every file, byte count, SHA-256 and role. Its production record mirrors episodes/0001/production.json. The two hashes inside that record use the engine's canonical JSON digest, distinct from raw file digests. The ZIP excludes itself. Never send a local-preview archive. Production validation currently admits only the initial episode. Future episodes require validated replay of prior state and new approved active IDs before enabling export.
+
+## Optional custom archive handoff
+
+Give Google the immutable repository tree URL ending in /tree/FULL_SHA or the above ZIP. Fill RENDER_PROMPT.md with 0001, FULL_SHA, production.stateHash, production.inputHash and episodes/0001/. Include episodes/0001/GOOGLE_PROMPT.md verbatim. Require explicit confirmation of access to the code, fonts, licenses, references and all indexed inputs before production. Stop if the ZIP fallback also fails. No private inputs are required. Owner approval of the audition and a confirmed posting date remain separate gates.
+
+After independently matching the archive SHA-256 to the release receipt, run
+`python3 scripts/handoff.py ../source.zip "$REV" > ../google-brief.txt`.
+Give Google the resulting text with the verified ZIP. The helper substitutes the five fields in the stable prompt, appends the episode prompt and checks the archive inventory, hashes, episode and revision. Internal checksums alone cannot authenticate a downloaded archive.

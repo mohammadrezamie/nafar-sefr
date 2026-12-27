@@ -1,16 +1,19 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { validateAnnouncement } from './engine.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { validateInput, validateState, initialState, advanceState, stateHash, citizenAt } from './engine.mjs';
 
 const read = async p => JSON.parse(await readFile(p, 'utf8'));
 const print = v => process.stdout.write(JSON.stringify(v,null,2)+'\n');
-const allowed={validate:['input','state'],hash:['state'],advance:['input','state','out'],citizen:['state']};
+const allowed={validate:['published','input','state'],hash:['state'],advance:['published','input','state','out'],citizen:['state']};
 const defaults={input:'episodes/0001/input.json',state:'state/world.json'};
 function usage() {
-  process.stdout.write('Usage: node src/engine-cli.mjs validate [--input PATH] [--state PATH]\n'
+  process.stdout.write('Usage: node src/engine-cli.mjs validate [--published SHA] [--input PATH] [--state PATH]\n'
     +'       node src/engine-cli.mjs hash [--state PATH]\n'
-    +'       node src/engine-cli.mjs advance --input PATH [--state PATH] --out PATH\n'
+    +'       node src/engine-cli.mjs advance [--published SHA] --input PATH [--state PATH] --out PATH\n'
     +'       node src/engine-cli.mjs citizen INDEX [--state PATH]\n');
 }
 async function main(args) {
@@ -33,6 +36,13 @@ async function main(args) {
   }
   const inputPath=opts.input??defaults.input;
   const input=validateInput(await read(inputPath));
+  if(input.mode==='live'){
+    if(!/^[a-f0-9]{40}$/.test(opts.published??'')) throw new Error('Live input requires --published FULL_ANNOUNCEMENT_COMMIT');
+    const episode=String(state.episode).padStart(4,'0');
+    const announcement=JSON.parse(execFileSync('git',['show',opts.published+':episodes/'+episode+'/announcement.json'],
+      {cwd:fileURLToPath(new URL('../',import.meta.url)),encoding:'utf8',maxBuffer:8192}));
+    validateAnnouncement(state,input,announcement);
+  }else if(opts.published)throw new Error('Only live evidence accepts --published');
   if (cmd==='validate') {
     if (input.mode==='initial' && (state.episode!==1 || stateHash(state)!==stateHash(initialState(input)))) throw new Error('Initial input and state do not match');
     if(input.mode!=='initial') {
