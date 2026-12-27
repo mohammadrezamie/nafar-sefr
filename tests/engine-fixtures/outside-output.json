@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "episode": 2,
+  "fictional": true,
+  "mode": "fixture",
+  "population": {
+    "active": 30,
+    "highWater": 30
+  },
+  "energy": 1,
+  "energyProvisional": false,
+  "metrics": {
+    "followers": 30,
+    "likes": 14,
+    "shares": null,
+    "reposts": null,
+    "saves": null
+  },
+  "world": {
+    "location": "neighborhood",
+    "action": "neighborhood-explored",
+    "inventory": [
+      "key",
+      "box",
+      "street-map"
+    ],
+    "unlocks": [
+      10,
+      25
+    ]
+  },
+  "nextChoices": [
+    "cafe",
+    "park"
+  ],
+  "defaultChoice": "cafe",
+  "lastTransition": {
+    "inputHash": "a823f0368535db03ce36a1a484297fab2af276e524832d3987b7c9acab511e57",
+    "previousStateHash": "7a9c9e85f7c67f8b31e49b7032aebd507053cb8909b60afb4018edf33e2b1818",
+    "cutoff": "2026-12-27T18:00:00+03:30",
+    "method": "comments",
+    "counts": {
+      "room": 1,
+      "outside": 9
+    },
+    "total": 10,
+    "winner": "outside",
+    "reason": "majority",
+    "observedAt": null
+  }
+}

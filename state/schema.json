@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nafar Sefr episode input v1",
+  "description": "Manual aggregate observations only. Runtime validation also checks chronology, hash linkage, canonical previous choices and fixture isolation.",
+  "$defs": {
+    "count": {"type":"integer","minimum":0,"maximum":100000000},
+    "nullableCount": {"oneOf":[{"$ref":"#/$defs/count"},{"type":"null"}]},
+    "metricObject": {
+      "type":"object", "additionalProperties": false,
+      "required": ["followers","likes","shares","reposts","saves"],
+      "properties": {
+        "followers":{"$ref":"#/$defs/nullableCount"}, "likes":{"$ref":"#/$defs/nullableCount"},
+        "shares":{"$ref":"#/$defs/nullableCount"}, "reposts":{"$ref":"#/$defs/nullableCount"}, "saves":{"$ref":"#/$defs/nullableCount"}
+      }
+    },
+    "vote": {
+      "type":"object", "additionalProperties": false, "required":["method","counts"],
+      "properties": {
+        "method":{"enum":["comments","native-poll"]},
+        "counts":{"type":"object","minProperties":2,"maxProperties":3,"propertyNames":{"pattern":"^[a-z-]+$"},"additionalProperties":{"$ref":"#/$defs/count"}}
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type":"object", "additionalProperties": false,
+      "required":["schemaVersion","episode","mode","previousEpisode","cutoff","metrics","vote","nextChoices","defaultChoice"],
+      "properties": {
+        "schemaVersion":{"const":1}, "episode":{"const":1}, "mode":{"const":"initial"}, "previousEpisode":{"const":0},
+        "cutoff":{"type":"null"},
+        "metrics":{"type":"object","additionalProperties":false,"required":["followers","likes","shares","reposts","saves"],"properties":{
+          "followers":{"type":"null"},"likes":{"type":"null"},"shares":{"type":"null"},"reposts":{"type":"null"},"saves":{"type":"null"}
+        }},
+        "vote":{"type":"null"}, "nextChoices":{"const":["room","outside"]}, "defaultChoice":{"const":"room"}
+      }
+    },
+    {
+      "type":"object","additionalProperties":false,
+      "required":["schemaVersion","episode","mode","previousEpisode","cutoff","previousStateHash","metrics","vote","evidence"],
+      "properties": {
+        "schemaVersion":{"const":1}, "episode":{"type":"integer","minimum":2,"maximum":100000000},
+        "mode":{"enum":["live","fixture"]},"previousEpisode":{"type":"integer","minimum":1,"maximum":100000000},
+        "cutoff":{"type":"string","format":"date-time"},"previousStateHash":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+        "metrics":{"$ref":"#/$defs/metricObject"},
+        "vote":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/vote"}]},
+        "evidence":{"oneOf":[{"type":"null"},{"type":"object","additionalProperties":false,"required":["source","observedAt"],"properties":{
+          "source":{"const":"manual-owner-verified"},"observedAt":{"type":"string","format":"date-time"}
+        }}]}
+      },
+      "if":{"properties":{"mode":{"const":"fixture"}}},
+      "then":{"properties":{"evidence":{"type":"null"}}},
+      "else":{"properties":{"evidence":{"type":"object"},"vote":{"$ref":"#/$defs/vote"}}}
+    }
+  ]
+}

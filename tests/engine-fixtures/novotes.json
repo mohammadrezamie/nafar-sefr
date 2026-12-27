@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "episode": 2,
+  "mode": "fixture",
+  "previousEpisode": 1,
+  "cutoff": "2026-12-27T18:00:00+03:30",
+  "previousStateHash": "7a9c9e85f7c67f8b31e49b7032aebd507053cb8909b60afb4018edf33e2b1818",
+  "metrics": {
+    "followers": 30,
+    "likes": 14,
+    "shares": null,
+    "reposts": null,
+    "saves": null
+  },
+  "evidence": null,
+  "vote": {
+    "method": "comments",
+    "counts": {
+      "room": 0,
+      "outside": 0
+    }
+  }
+}

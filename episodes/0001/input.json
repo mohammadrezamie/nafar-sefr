@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "episode": 1,
+  "mode": "initial",
+  "previousEpisode": 0,
+  "cutoff": null,
+  "metrics": {
+    "followers": null,
+    "likes": null,
+    "shares": null,
+    "reposts": null,
+    "saves": null
+  },
+  "vote": null,
+  "nextChoices": ["room", "outside"],
+  "defaultChoice": "room"
+}

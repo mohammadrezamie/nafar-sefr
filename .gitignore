@@ -1,0 +1,39 @@
+# Local dependencies and build products
+node_modules/
+dist/
+build/
+.cache/
+coverage/
+__pycache__/
+*.pyc
+
+# Rendered deliverables and transient output
+out/
+output/
+renders/
+render-output/
+previews/
+*.mp4
+*.mov
+*.webm
+*.zip
+*.log
+
+# Local/private inputs and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials/
+tokens/
+private/
+private-data/
+raw-comments/
+insights-exports/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

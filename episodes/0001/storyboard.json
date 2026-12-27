@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "episode": 1,
+  "durationSeconds": 28,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "language": "fa",
+  "shots": [
+    {"start": 0, "end": 4, "asset": "brand/character/zero-avatar.png", "kind": "portrait", "lines": ["سلام... اسمم صفره."], "camera": "push"},
+    {"start": 4, "end": 10, "asset": "brand/world/apartment-wide.jpg", "kind": "room", "lines": ["امروز رسیدم به خونه‌ای", "که تقریباً هیچی توش نیست."], "camera": "drift"},
+    {"start": 10, "end": 16, "asset": "brand/world/key-detail.jpg", "kind": "detail", "lines": ["یه کلید دارم؛", "یه صندوق کوچیک تنهاییمو پر کرده."], "camera": "push"},
+    {"start": 16, "end": 22, "asset": "brand/world/doorway.jpg", "kind": "door", "lines": ["حالا فردا رو از کجا شروع کنم؟", "این بار تصمیم با شماست."], "camera": "drift"},
+    {"start": 22, "end": 28, "asset": "brand/world/doorway.jpg", "kind": "choice", "lines": ["فردای صفر دست شماست."], "camera": "hold"}
+  ],
+  "disclosure": "داستان خیالی • با کمک هوش مصنوعی",
+  "audio": "original Foley ambience; no narration and no music",
+  "choiceLabels": {
+    "room": {"letter": "الف", "title": "اتاقو مرتب کنم", "subtitle": "از همین‌جا شروع کنم", "asset": "brand/world/apartment-wide.jpg"},
+    "outside": {"letter": "ب", "title": "بزنم به محله", "subtitle": "دنیای بیرونو ببینم", "asset": "brand/world/doorway.jpg"}
+  }
+}
