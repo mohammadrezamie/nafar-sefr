@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "episode": 1,
+  "stateHash": "7a9c9e85f7c67f8b31e49b7032aebd507053cb8909b60afb4018edf33e2b1818",
+  "inputHash": "67bf9d9f1e7f08f4919a69340b91d3a439ac4d73eb79c42b41932974f675ff4e",
+  "identityRevision": "zero-3d-v1",
+  "geometryRevision": "sefr-performance-v2",
+  "visemes": ["REST","MBP","A","I","O","U","FV","E","L"],
+  "voiceRevision": "fa-cast-v1",
+  "scene": "zero-apartment-001",
+  "actor": "sefr",
+  "speaker": "sefr",
+  "voiceSlot": "sefr.fa.v1",
+  "providerVerified": false,
+  "audioTiming": null,
+  "music": "original-or-rights-cleared",
+  "seed": 1,
+  "fps": 30,
+  "durationSeconds": 32,
+  "durationRangeSeconds": [20, 35],
+  "frameCount": 960,
+  "shots": [
+    {"id":"opening","start":0,"end":150,"camera":"opening","gesture":"idle","face":"curious","props":[]},
+    {"id":"room","start":150,"end":360,"camera":"room","gesture":"idle","face":"neutral","props":["rug","trunk","key"]},
+    {"id":"world","start":360,"end":600,"camera":"world","gesture":"point","face":"happy","props":["door"]},
+    {"id":"decision","start":600,"end":960,"camera":"decision","gesture":"think","face":"curious","props":["door","trunk","key"]}
+  ],
+  "speechTargets": [
+    {"cue":"sefr-01","line":1,"start":5,"end":164},
+    {"cue":"sefr-02","line":2,"start":170,"end":327},
+    {"cue":"sefr-03","line":3,"start":337,"end":458},
+    {"cue":"sefr-04","line":4,"start":466,"end":580},
+    {"cue":"sefr-05","line":5,"start":601,"end":812},
+    {"cue":"sefr-06","line":6,"start":828,"end":932}
+  ]
+}

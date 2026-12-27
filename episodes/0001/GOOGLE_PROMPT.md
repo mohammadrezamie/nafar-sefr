@@ -19,3 +19,9 @@ Animate the established 3D Sefr naturally with camera motion, full-body gesture 
 **Deliver:** a real downloadable MP4 (9:16, preferably 1080×1920, 30 fps, roughly 25–35 s), original voice, sound and music at intelligible levels; matching portrait cover; exact Persian caption. State the actual codec, length, size and known limits. If you cannot read/execute code or preserve continuity, say so and stop instead of substituting a generic generated clip. No Instagram upload, no external messages, no paid charge without separate authorization.
 
 Both public caption and all visible/voiced content must be Persian. The owner reviews and manually publishes. There is no authorization to publish or schedule any post, even a test.
+
+## Episode timing
+
+Use production.json and storyboard.json together. Target 960 frames at 30 fps. Keep the brass key on the closed trunk. Cut briefly to the key during the room reveal if needed for clarity. Keep the doorway open. Return to Sefr for the decision, allowing time to read both options. Use the apartment three-quarter composition for the cover with the title inside the safe rectangle.
+
+For each frame i, sample web/world/camera.mjs with sampleCamera(shot.camera, i - shot.start, shot.end - shot.start). Use createZeroCharacter(THREE, {performance:true}) from web/character/zero.mjs. Sample actor.seek(i, {action:shot.gesture, expression:shot.face, cues}) with actual global audio timings. Blend the outgoing and incoming poses over the cut and preserve the planted stance. Feed ordered, non-overlapping integer {start,end,viseme,speaker} records for Sefr from the delivered track, using the approximate classes in web/character/performance.mjs after Persian review. Preserve the parent cue ID on delivery. Silence returns to REST. Do not use the silent lab demonstration as speech timing.
